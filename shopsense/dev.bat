@@ -1,6 +1,6 @@
 @echo off
 REM ---------------------------------------------------------------------
-REM  ShopSense Analytics - development mode
+REM  E-Commerce Customer Behavior - development mode
 REM  Opens two windows: the API with hot reload, and Vite with hot reload.
 REM  Use run.bat for normal use; this file is for changing the code.
 REM ---------------------------------------------------------------------
@@ -15,10 +15,10 @@ if not exist ".venv\Scripts\python.exe" (
 )
 
 echo Starting the backend on http://127.0.0.1:8000 ...
-start "ShopSense API" cmd /k ".venv\Scripts\python.exe -m uvicorn main:app --reload --app-dir backend --host 127.0.0.1 --port 8000"
+start "API" cmd /k ".venv\Scripts\python.exe -m uvicorn main:app --reload --app-dir backend --host 127.0.0.1 --port 8000"
 
 echo Starting the frontend on http://127.0.0.1:5173 ...
-start "ShopSense UI" cmd /k "cd /d "%~dp0frontend" && npm.cmd run dev"
+start "Frontend" cmd /k "cd /d "%~dp0frontend" && npm.cmd run dev"
 
 echo.
 echo Both windows are starting. Open http://127.0.0.1:5173 in your browser.

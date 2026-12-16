@@ -1,6 +1,6 @@
 @echo off
 REM ---------------------------------------------------------------------
-REM  ShopSense Analytics - build a single Windows executable
+REM  E-Commerce Customer Behavior - build a single Windows executable
 REM  The result in dist_exe\ needs no Python on the target machine.
 REM  Run run.bat at least once first so the models and results exist.
 REM ---------------------------------------------------------------------
@@ -28,14 +28,14 @@ if errorlevel 1 (
 )
 
 echo.
-echo Building ShopSense.exe. This takes several minutes...
+echo Building the executable. This takes several minutes...
 echo.
 
 ".venv\Scripts\python.exe" -m PyInstaller ^
     --noconfirm ^
     --clean ^
     --onefile ^
-    --name ShopSense ^
+    --name EcommerceCustomerBehavior ^
     --distpath dist_exe ^
     --workpath build_tmp ^
     --specpath build_tmp ^

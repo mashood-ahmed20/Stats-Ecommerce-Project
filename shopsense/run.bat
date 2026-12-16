@@ -1,6 +1,6 @@
 @echo off
 REM ---------------------------------------------------------------------
-REM  ShopSense Analytics - one-click launcher for Windows
+REM  E-Commerce Customer Behavior - one-click launcher for Windows
 REM  Everything a new user needs: virtual environment, packages, data,
 REM  trained models and finally the app itself.
 REM ---------------------------------------------------------------------
@@ -9,7 +9,7 @@ cd /d "%~dp0"
 
 echo.
 echo ============================================================
-echo   ShopSense Analytics
+echo   E-Commerce Customer Behavior
 echo ============================================================
 echo.
 
@@ -89,12 +89,12 @@ if "%NEEDS_SETUP%"=="1" (
 )
 
 REM 5. Start the app
-echo [4/4] Starting ShopSense. Your browser will open in a moment...
+echo [4/4] Starting the app. Your browser will open in a moment...
 echo.
 ".venv\Scripts\python.exe" launcher.py
 if errorlevel 1 (
     echo.
-    echo [ERROR] ShopSense stopped unexpectedly. See the messages above.
+    echo [ERROR] The app stopped unexpectedly. See the messages above.
     pause
     exit /b 1
 )

@@ -1,4 +1,4 @@
-# ShopSense Analytics - Python packages
+# E-Commerce Customer Behavior - Python packages
 # Versions are pinned because the saved .joblib models only load correctly
 # with the scikit-learn version they were trained with.
 

@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # ---------------------------------------------------------------------
-#  ShopSense Analytics - one-click launcher for macOS and Linux
+#  E-Commerce Customer Behavior - one-click launcher for macOS and Linux
 # ---------------------------------------------------------------------
 set -e
 cd "$(dirname "$0")"
 
 echo
 echo "============================================================"
-echo "  ShopSense Analytics"
+echo "  E-Commerce Customer Behavior"
 echo "============================================================"
 echo
 
@@ -59,6 +59,6 @@ else
 fi
 
 # 5. Start the app
-echo "[4/4] Starting ShopSense. Your browser will open in a moment..."
+echo "[4/4] Starting the app. Your browser will open in a moment..."
 echo
 exec .venv/bin/python launcher.py

@@ -26,8 +26,10 @@ export default function Layout({ citations = [] }) {
       {/* Sidebar */}
       <aside className="border-b border-slate-200 bg-white lg:w-64 lg:shrink-0 lg:border-b-0 lg:border-r">
         <div className="px-6 py-6">
-          <p className="text-lg font-semibold tracking-tight text-slate-900">ShopSense</p>
-          <p className="text-xs text-slate-500">Analytics for everyday decisions</p>
+          <p className="text-lg font-semibold tracking-tight text-slate-900">
+            E-Commerce
+          </p>
+          <p className="text-xs text-slate-500">Customer behavior analytics</p>
         </div>
         <nav className="flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-col lg:px-3 lg:pb-6">
           {NAV.map(({ to, label, icon: Icon, end }) => (

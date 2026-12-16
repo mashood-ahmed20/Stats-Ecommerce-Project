@@ -1,4 +1,4 @@
-"""Central paths and constants for ShopSense Analytics.
+"""Central paths and constants for E-Commerce Customer Behavior.
 
 Every path in the project is derived from this module so the app works the
 same whether it is started from source (`python launcher.py`) or from a
@@ -21,13 +21,13 @@ def resource_path(*parts: str) -> Path:
 
     Inside a PyInstaller executable the project files live in the temporary
     folder `sys._MEIPASS`. When running from source they live next to this
-    file's parent (the `shopsense/` folder).
+    file's parent (the project folder).
     """
     base = getattr(sys, "_MEIPASS", None)
     if base:
         root = Path(base)
     else:
-        # config.py -> backend/ -> shopsense/
+        # config.py -> backend/ -> project root
         root = Path(__file__).resolve().parent.parent
     return root.joinpath(*parts)
 

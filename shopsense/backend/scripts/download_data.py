@@ -1,4 +1,4 @@
-"""Download the two UCI datasets into backend/data/raw/.
+﻿"""Download the two UCI datasets into backend/data/raw/.
 
 Run directly:  python backend/scripts/download_data.py
 
@@ -35,7 +35,7 @@ def _download_direct(url: str, target: Path) -> bool:
     temp = target.with_suffix(target.suffix + ".part")
     try:
         request = urllib.request.Request(
-            url, headers={"User-Agent": "ShopSense-Analytics/1.0"}
+            url, headers={"User-Agent": "EcommerceCustomerBehavior/1.0"}
         )
         with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
             total = int(response.headers.get("Content-Length") or 0)
@@ -103,7 +103,7 @@ def _download_xlsx(url: str, target: Path) -> bool:
     temp = target.with_suffix(target.suffix + ".part")
     try:
         request = urllib.request.Request(
-            url, headers={"User-Agent": "ShopSense-Analytics/1.0"}
+            url, headers={"User-Agent": "EcommerceCustomerBehavior/1.0"}
         )
         with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
             data = response.read()

@@ -1,4 +1,4 @@
-"""Train everything ShopSense needs and write the artefacts the API serves.
+"""Train everything the project needs and write the artefacts the API serves.
 
 Run directly:  python backend/train.py
 
@@ -847,7 +847,7 @@ def train_dashboard(
 
 def main() -> int:
     ensure_dirs()
-    print("ShopSense training pipeline")
+    print("E-Commerce Customer Behavior training pipeline")
     print("=" * 60)
 
     retail, sessions = load_clean_data()

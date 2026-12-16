@@ -1,4 +1,4 @@
-"""Start ShopSense Analytics and open it in the browser.
+"""Start E-Commerce Customer Behavior and open it in the browser.
 
 Run directly:  python launcher.py
 
@@ -79,12 +79,12 @@ def main() -> int:
     from main import app
 
     port = find_free_port()
-    print(f"Starting ShopSense on http://{HOST}:{port} ...")
+    print(f"Starting the app on http://{HOST}:{port} ...")
 
     # Open the browser from a second thread so the server keeps the main thread
     threading.Thread(target=open_browser, args=(port,), daemon=True).start()
 
-    print("ShopSense is running. Close this window to stop.")
+    print("The app is running. Close this window to stop.")
     uvicorn.run(app, host=HOST, port=port, log_level="info")
     return 0
 

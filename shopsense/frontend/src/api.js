@@ -25,7 +25,7 @@ async function request(path, options) {
   try {
     response = await fetch(BASE + path, options)
   } catch {
-    throw new Error('We could not reach the ShopSense server. Make sure it is running.')
+    throw new Error('We could not reach the server. Make sure the app is running.')
   }
   if (!response.ok) {
     throw new Error(await readError(response))

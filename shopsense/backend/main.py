@@ -1,4 +1,4 @@
-"""FastAPI app for ShopSense Analytics.
+"""FastAPI app for E-Commerce Customer Behavior.
 
 Run directly:  python backend/main.py   (or `uvicorn backend.main:app`)
 
@@ -117,13 +117,13 @@ store = Store()
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    print("ShopSense API starting")
+    print("E-Commerce Customer Behavior API starting")
     store.load()
     yield
 
 
 app = FastAPI(
-    title="ShopSense Analytics",
+    title="E-Commerce Customer Behavior",
     description="Ecommerce shopper behaviour, explained in plain language.",
     version="1.0.0",
     lifespan=lifespan,
@@ -510,7 +510,7 @@ def spa(full_path: str):
         content={
             "detail": (
                 "The frontend has not been built yet. "
-                "Run `npm run build` in shopsense/frontend."
+                "Run `npm run build` in the frontend folder."
             )
         },
     )
