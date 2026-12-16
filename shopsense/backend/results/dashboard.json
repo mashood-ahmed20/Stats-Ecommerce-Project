@@ -1,0 +1,78 @@
+{
+  "kpis": {
+    "customers": 993,
+    "revenue": 2500871.94,
+    "buy_rate": 15.5,
+    "cancel_rate": 2.2
+  },
+  "trend": [
+    {
+      "month": "2010-12",
+      "revenue": 154649.54,
+      "orders": 329
+    },
+    {
+      "month": "2011-01",
+      "revenue": 137107.59,
+      "orders": 253
+    },
+    {
+      "month": "2011-02",
+      "revenue": 133483.53,
+      "orders": 268
+    },
+    {
+      "month": "2011-03",
+      "revenue": 159331.17,
+      "orders": 319
+    },
+    {
+      "month": "2011-04",
+      "revenue": 124423.22,
+      "orders": 285
+    },
+    {
+      "month": "2011-05",
+      "revenue": 211506.66,
+      "orders": 394
+    },
+    {
+      "month": "2011-06",
+      "revenue": 190774.17,
+      "orders": 326
+    },
+    {
+      "month": "2011-07",
+      "revenue": 151089.0,
+      "orders": 313
+    },
+    {
+      "month": "2011-08",
+      "revenue": 205414.89,
+      "orders": 288
+    },
+    {
+      "month": "2011-09",
+      "revenue": 309144.31,
+      "orders": 418
+    },
+    {
+      "month": "2011-10",
+      "revenue": 315262.43,
+      "orders": 465
+    },
+    {
+      "month": "2011-11",
+      "revenue": 314411.55,
+      "orders": 657
+    },
+    {
+      "month": "2011-12",
+      "revenue": 94273.88,
+      "orders": 189
+    }
+  ],
+  "sessions": 12330,
+  "orders": 4504,
+  "group_count": 6
+}

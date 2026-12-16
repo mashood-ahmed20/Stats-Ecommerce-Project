@@ -1,0 +1,2157 @@
+{
+  "headline": "Shoppers who buy 'GARDENERS KNEELING PAD CUP OF TEA' also buy 'GARDENERS KNEELING PAD KEEP CALM' 70% of the time",
+  "rules": [
+    {
+      "if_buy": "GARDENERS KNEELING PAD CUP OF TEA",
+      "also_buy": "GARDENERS KNEELING PAD KEEP CALM",
+      "confidence": 69.6,
+      "lift": 13.51,
+      "strength": "Strong",
+      "support": 2.98
+    },
+    {
+      "if_buy": "DOLLY GIRL LUNCH BOX",
+      "also_buy": "SPACEBOY LUNCH BOX",
+      "confidence": 68.0,
+      "lift": 13.78,
+      "strength": "Strong",
+      "support": 3.17
+    },
+    {
+      "if_buy": "RED HANGING HEART T-LIGHT HOLDER",
+      "also_buy": "WHITE HANGING HEART T-LIGHT HOLDER",
+      "confidence": 67.4,
+      "lift": 5.07,
+      "strength": "Strong",
+      "support": 3.2
+    },
+    {
+      "if_buy": "HAND WARMER SCOTTY DOG DESIGN",
+      "also_buy": "HAND WARMER OWL DESIGN",
+      "confidence": 65.5,
+      "lift": 12.39,
+      "strength": "Strong",
+      "support": 2.63
+    },
+    {
+      "if_buy": "ALARM CLOCK BAKELIKE RED",
+      "also_buy": "ALARM CLOCK BAKELIKE GREEN",
+      "confidence": 64.9,
+      "lift": 9.96,
+      "strength": "Strong",
+      "support": 4.21
+    },
+    {
+      "if_buy": "ALARM CLOCK BAKELIKE GREEN",
+      "also_buy": "ALARM CLOCK BAKELIKE RED",
+      "confidence": 64.6,
+      "lift": 9.96,
+      "strength": "Strong",
+      "support": 4.21
+    },
+    {
+      "if_buy": "PAPER CHAIN KIT VINTAGE CHRISTMAS",
+      "also_buy": "PAPER CHAIN KIT 50'S CHRISTMAS",
+      "confidence": 64.4,
+      "lift": 8.48,
+      "strength": "Strong",
+      "support": 3.15
+    },
+    {
+      "if_buy": "SPACEBOY LUNCH BOX",
+      "also_buy": "DOLLY GIRL LUNCH BOX",
+      "confidence": 64.3,
+      "lift": 13.78,
+      "strength": "Strong",
+      "support": 3.17
+    },
+    {
+      "if_buy": "LUNCH BAG DOLLY GIRL DESIGN",
+      "also_buy": "LUNCH BAG SPACEBOY DESIGN",
+      "confidence": 63.5,
+      "lift": 8.77,
+      "strength": "Strong",
+      "support": 2.55
+    },
+    {
+      "if_buy": "WOODEN FRAME ANTIQUE WHITE",
+      "also_buy": "WOODEN PICTURE FRAME WHITE FINISH",
+      "confidence": 60.0,
+      "lift": 9.53,
+      "strength": "Strong",
+      "support": 3.26
+    },
+    {
+      "if_buy": "LUNCH BAG DOLLY GIRL DESIGN",
+      "also_buy": "LUNCH BAG RED RETROSPOT",
+      "confidence": 59.5,
+      "lift": 6.62,
+      "strength": "Strong",
+      "support": 2.39
+    },
+    {
+      "if_buy": "JUMBO BAG PINK POLKADOT",
+      "also_buy": "JUMBO BAG RED RETROSPOT",
+      "confidence": 58.5,
+      "lift": 5.43,
+      "strength": "Strong",
+      "support": 3.28
+    },
+    {
+      "if_buy": "GARDENERS KNEELING PAD KEEP CALM",
+      "also_buy": "GARDENERS KNEELING PAD CUP OF TEA",
+      "confidence": 57.9,
+      "lift": 13.51,
+      "strength": "Strong",
+      "support": 2.98
+    },
+    {
+      "if_buy": "PACK OF 60 PINK PAISLEY CAKE CASES",
+      "also_buy": "60 TEATIME FAIRY CAKE CASES",
+      "confidence": 56.8,
+      "lift": 10.36,
+      "strength": "Strong",
+      "support": 2.85
+    },
+    {
+      "if_buy": "LUNCH BAG ALPHABET DESIGN",
+      "also_buy": "LUNCH BAG APPLE DESIGN",
+      "confidence": 55.3,
+      "lift": 8.49,
+      "strength": "Strong",
+      "support": 2.41
+    },
+    {
+      "if_buy": "LUNCH BAG PINK POLKADOT",
+      "also_buy": "LUNCH BAG RED RETROSPOT",
+      "confidence": 53.8,
+      "lift": 5.99,
+      "strength": "Strong",
+      "support": 3.5
+    },
+    {
+      "if_buy": "JUMBO BAG PINK VINTAGE PAISLEY",
+      "also_buy": "JUMBO BAG RED RETROSPOT",
+      "confidence": 53.7,
+      "lift": 4.99,
+      "strength": "Strong",
+      "support": 2.14
+    },
+    {
+      "if_buy": "COOK WITH WINE METAL SIGN",
+      "also_buy": "GIN + TONIC DIET METAL SIGN",
+      "confidence": 53.7,
+      "lift": 10.2,
+      "strength": "Strong",
+      "support": 2.39
+    },
+    {
+      "if_buy": "LUNCH BAG WOODLAND",
+      "also_buy": "LUNCH BAG SPACEBOY DESIGN",
+      "confidence": 53.3,
+      "lift": 7.36,
+      "strength": "Strong",
+      "support": 3.26
+    },
+    {
+      "if_buy": "PLASTERS IN TIN WOODLAND ANIMALS",
+      "also_buy": "PLASTERS IN TIN SPACEBOY",
+      "confidence": 53.2,
+      "lift": 12.58,
+      "strength": "Strong",
+      "support": 2.22
+    },
+    {
+      "if_buy": "PLASTERS IN TIN SPACEBOY",
+      "also_buy": "PLASTERS IN TIN WOODLAND ANIMALS",
+      "confidence": 52.6,
+      "lift": 12.58,
+      "strength": "Strong",
+      "support": 2.22
+    },
+    {
+      "if_buy": "LUNCH BAG WOODLAND",
+      "also_buy": "LUNCH BAG RED RETROSPOT",
+      "confidence": 52.4,
+      "lift": 5.84,
+      "strength": "Strong",
+      "support": 3.2
+    },
+    {
+      "if_buy": "ALARM CLOCK BAKELIKE PINK",
+      "also_buy": "ALARM CLOCK BAKELIKE RED",
+      "confidence": 52.4,
+      "lift": 8.08,
+      "strength": "Strong",
+      "support": 2.39
+    },
+    {
+      "if_buy": "LUNCH BAG SPACEBOY DESIGN",
+      "also_buy": "LUNCH BAG RED RETROSPOT",
+      "confidence": 52.1,
+      "lift": 5.8,
+      "strength": "Strong",
+      "support": 3.77
+    },
+    {
+      "if_buy": "LUNCH BAG DOLLY GIRL DESIGN",
+      "also_buy": "LUNCH BAG SUKI DESIGN",
+      "confidence": 52.0,
+      "lift": 8.02,
+      "strength": "Strong",
+      "support": 2.09
+    },
+    {
+      "if_buy": "60 TEATIME FAIRY CAKE CASES",
+      "also_buy": "PACK OF 60 PINK PAISLEY CAKE CASES",
+      "confidence": 52.0,
+      "lift": 10.36,
+      "strength": "Strong",
+      "support": 2.85
+    },
+    {
+      "if_buy": "72 SWEETHEART FAIRY CAKE CASES",
+      "also_buy": "60 TEATIME FAIRY CAKE CASES",
+      "confidence": 51.7,
+      "lift": 9.44,
+      "strength": "Strong",
+      "support": 2.41
+    },
+    {
+      "if_buy": "WOODEN PICTURE FRAME WHITE FINISH",
+      "also_buy": "WOODEN FRAME ANTIQUE WHITE",
+      "confidence": 51.7,
+      "lift": 9.53,
+      "strength": "Strong",
+      "support": 3.26
+    },
+    {
+      "if_buy": "LUNCH BAG VINTAGE LEAF DESIGN",
+      "also_buy": "LUNCH BAG APPLE DESIGN",
+      "confidence": 51.7,
+      "lift": 7.94,
+      "strength": "Strong",
+      "support": 2.5
+    },
+    {
+      "if_buy": "HEART OF WICKER LARGE",
+      "also_buy": "HEART OF WICKER SMALL",
+      "confidence": 51.4,
+      "lift": 7.43,
+      "strength": "Strong",
+      "support": 2.98
+    },
+    {
+      "if_buy": "PACK OF 72 SKULL CAKE CASES",
+      "also_buy": "PACK OF 72 RETROSPOT CAKE CASES",
+      "confidence": 50.9,
+      "lift": 7.08,
+      "strength": "Strong",
+      "support": 2.33
+    },
+    {
+      "if_buy": "WOODLAND CHARLOTTE BAG",
+      "also_buy": "RED RETROSPOT CHARLOTTE BAG",
+      "confidence": 50.6,
+      "lift": 9.93,
+      "strength": "Strong",
+      "support": 2.12
+    },
+    {
+      "if_buy": "JUMBO  BAG BAROQUE BLACK WHITE",
+      "also_buy": "JUMBO BAG RED RETROSPOT",
+      "confidence": 50.3,
+      "lift": 4.67,
+      "strength": "Strong",
+      "support": 2.28
+    },
+    {
+      "if_buy": "CHARLOTTE BAG SUKI DESIGN",
+      "also_buy": "RED RETROSPOT CHARLOTTE BAG",
+      "confidence": 50.0,
+      "lift": 9.8,
+      "strength": "Strong",
+      "support": 2.17
+    },
+    {
+      "if_buy": "LUNCH BAG PINK POLKADOT",
+      "also_buy": "LUNCH BAG  BLACK SKULL.",
+      "confidence": 50.0,
+      "lift": 6.56,
+      "strength": "Strong",
+      "support": 3.26
+    },
+    {
+      "if_buy": "HAND WARMER OWL DESIGN",
+      "also_buy": "HAND WARMER SCOTTY DOG DESIGN",
+      "confidence": 49.7,
+      "lift": 12.39,
+      "strength": "Strong",
+      "support": 2.63
+    },
+    {
+      "if_buy": "JUMBO STORAGE BAG SUKI",
+      "also_buy": "JUMBO BAG RED RETROSPOT",
+      "confidence": 49.7,
+      "lift": 4.62,
+      "strength": "Strong",
+      "support": 2.63
+    },
+    {
+      "if_buy": "PACK OF 60 PINK PAISLEY CAKE CASES",
+      "also_buy": "PACK OF 72 RETROSPOT CAKE CASES",
+      "confidence": 49.7,
+      "lift": 6.92,
+      "strength": "Strong",
+      "support": 2.5
+    },
+    {
+      "if_buy": "ALARM CLOCK BAKELIKE PINK",
+      "also_buy": "ALARM CLOCK BAKELIKE GREEN",
+      "confidence": 49.4,
+      "lift": 7.59,
+      "strength": "Strong",
+      "support": 2.25
+    },
+    {
+      "if_buy": "60 TEATIME FAIRY CAKE CASES",
+      "also_buy": "PACK OF 72 RETROSPOT CAKE CASES",
+      "confidence": 48.0,
+      "lift": 6.68,
+      "strength": "Strong",
+      "support": 2.63
+    },
+    {
+      "if_buy": "JUMBO BAG APPLES",
+      "also_buy": "JUMBO BAG RED RETROSPOT",
+      "confidence": 47.8,
+      "lift": 4.44,
+      "strength": "Strong",
+      "support": 2.36
+    },
+    {
+      "if_buy": "JUMBO SHOPPER VINTAGE RED PAISLEY",
+      "also_buy": "JUMBO BAG RED RETROSPOT",
+      "confidence": 47.4,
+      "lift": 4.4,
+      "strength": "Strong",
+      "support": 2.44
+    },
+    {
+      "if_buy": "LUNCH BAG SUKI DESIGN",
+      "also_buy": "LUNCH BAG RED RETROSPOT",
+      "confidence": 47.3,
+      "lift": 5.27,
+      "strength": "Strong",
+      "support": 3.07
+    },
+    {
+      "if_buy": "LUNCH BAG  BLACK SKULL.",
+      "also_buy": "LUNCH BAG RED RETROSPOT",
+      "confidence": 47.0,
+      "lift": 5.23,
+      "strength": "Strong",
+      "support": 3.58
+    },
+    {
+      "if_buy": "LUNCH BAG ALPHABET DESIGN",
+      "also_buy": "LUNCH BAG SUKI DESIGN",
+      "confidence": 46.0,
+      "lift": 7.09,
+      "strength": "Strong",
+      "support": 2.01
+    },
+    {
+      "if_buy": "LUNCH BAG SPACEBOY DESIGN",
+      "also_buy": "LUNCH BAG  BLACK SKULL.",
+      "confidence": 45.7,
+      "lift": 5.99,
+      "strength": "Strong",
+      "support": 3.31
+    },
+    {
+      "if_buy": "GIN + TONIC DIET METAL SIGN",
+      "also_buy": "COOK WITH WINE METAL SIGN",
+      "confidence": 45.4,
+      "lift": 10.2,
+      "strength": "Strong",
+      "support": 2.39
+    },
+    {
+      "if_buy": "LUNCH BAG SUKI DESIGN",
+      "also_buy": "LUNCH BAG SPACEBOY DESIGN",
+      "confidence": 45.2,
+      "lift": 6.24,
+      "strength": "Strong",
+      "support": 2.93
+    },
+    {
+      "if_buy": "LUNCH BAG PINK POLKADOT",
+      "also_buy": "LUNCH BAG SPACEBOY DESIGN",
+      "confidence": 45.0,
+      "lift": 6.21,
+      "strength": "Strong",
+      "support": 2.93
+    },
+    {
+      "if_buy": "LUNCH BAG SPACEBOY DESIGN",
+      "also_buy": "LUNCH BAG WOODLAND",
+      "confidence": 44.9,
+      "lift": 7.36,
+      "strength": "Strong",
+      "support": 3.26
+    },
+    {
+      "if_buy": "JUMBO BAG APPLES",
+      "also_buy": "LUNCH BAG APPLE DESIGN",
+      "confidence": 44.5,
+      "lift": 6.84,
+      "strength": "Strong",
+      "support": 2.2
+    },
+    {
+      "if_buy": "LUNCH BAG SUKI DESIGN",
+      "also_buy": "LUNCH BAG  BLACK SKULL.",
+      "confidence": 44.4,
+      "lift": 5.82,
+      "strength": "Strong",
+      "support": 2.88
+    },
+    {
+      "if_buy": "LUNCH BAG PINK POLKADOT",
+      "also_buy": "LUNCH BAG CARS BLUE",
+      "confidence": 44.2,
+      "lift": 6.14,
+      "strength": "Strong",
+      "support": 2.88
+    },
+    {
+      "if_buy": "60 TEATIME FAIRY CAKE CASES",
+      "also_buy": "72 SWEETHEART FAIRY CAKE CASES",
+      "confidence": 44.1,
+      "lift": 9.44,
+      "strength": "Strong",
+      "support": 2.41
+    },
+    {
+      "if_buy": "PACK OF 72 SKULL CAKE CASES",
+      "also_buy": "PACK OF 60 DINOSAUR CAKE CASES",
+      "confidence": 43.8,
+      "lift": 8.63,
+      "strength": "Strong",
+      "support": 2.01
+    },
+    {
+      "if_buy": "LUNCH BAG CARS BLUE",
+      "also_buy": "LUNCH BAG RED RETROSPOT",
+      "confidence": 43.8,
+      "lift": 4.87,
+      "strength": "Strong",
+      "support": 3.15
+    },
+    {
+      "if_buy": "LUNCH BAG WOODLAND",
+      "also_buy": "LUNCH BAG  BLACK SKULL.",
+      "confidence": 43.6,
+      "lift": 5.71,
+      "strength": "Strong",
+      "support": 2.66
+    },
+    {
+      "if_buy": "LUNCH BAG  BLACK SKULL.",
+      "also_buy": "LUNCH BAG SPACEBOY DESIGN",
+      "confidence": 43.4,
+      "lift": 5.99,
+      "strength": "Strong",
+      "support": 3.31
+    },
+    {
+      "if_buy": "HEART OF WICKER SMALL",
+      "also_buy": "HEART OF WICKER LARGE",
+      "confidence": 43.1,
+      "lift": 7.43,
+      "strength": "Strong",
+      "support": 2.98
+    },
+    {
+      "if_buy": "72 SWEETHEART FAIRY CAKE CASES",
+      "also_buy": "PACK OF 72 RETROSPOT CAKE CASES",
+      "confidence": 43.0,
+      "lift": 5.98,
+      "strength": "Strong",
+      "support": 2.01
+    },
+    {
+      "if_buy": "JAM MAKING SET PRINTED",
+      "also_buy": "JAM MAKING SET WITH JARS",
+      "confidence": 42.9,
+      "lift": 6.9,
+      "strength": "Strong",
+      "support": 2.44
+    },
+    {
+      "if_buy": "LUNCH BAG  BLACK SKULL.",
+      "also_buy": "LUNCH BAG PINK POLKADOT",
+      "confidence": 42.7,
+      "lift": 6.56,
+      "strength": "Strong",
+      "support": 3.26
+    },
+    {
+      "if_buy": "LUNCH BAG SUKI DESIGN",
+      "also_buy": "LUNCH BAG APPLE DESIGN",
+      "confidence": 42.7,
+      "lift": 6.55,
+      "strength": "Strong",
+      "support": 2.77
+    },
+    {
+      "if_buy": "RED RETROSPOT CHARLOTTE BAG",
+      "also_buy": "CHARLOTTE BAG SUKI DESIGN",
+      "confidence": 42.6,
+      "lift": 9.8,
+      "strength": "Strong",
+      "support": 2.17
+    },
+    {
+      "if_buy": "LUNCH BAG APPLE DESIGN",
+      "also_buy": "LUNCH BAG RED RETROSPOT",
+      "confidence": 42.5,
+      "lift": 4.73,
+      "strength": "Strong",
+      "support": 2.77
+    },
+    {
+      "if_buy": "LUNCH BAG APPLE DESIGN",
+      "also_buy": "LUNCH BAG SUKI DESIGN",
+      "confidence": 42.5,
+      "lift": 6.55,
+      "strength": "Strong",
+      "support": 2.77
+    },
+    {
+      "if_buy": "LUNCH BAG VINTAGE LEAF DESIGN",
+      "also_buy": "LUNCH BAG RED RETROSPOT",
+      "confidence": 42.1,
+      "lift": 4.69,
+      "strength": "Strong",
+      "support": 2.03
+    },
+    {
+      "if_buy": "LUNCH BAG RED RETROSPOT",
+      "also_buy": "LUNCH BAG SPACEBOY DESIGN",
+      "confidence": 42.0,
+      "lift": 5.8,
+      "strength": "Strong",
+      "support": 3.77
+    },
+    {
+      "if_buy": "PACK OF 60 DINOSAUR CAKE CASES",
+      "also_buy": "PACK OF 72 RETROSPOT CAKE CASES",
+      "confidence": 41.7,
+      "lift": 5.8,
+      "strength": "Strong",
+      "support": 2.12
+    },
+    {
+      "if_buy": "RED RETROSPOT CHARLOTTE BAG",
+      "also_buy": "WOODLAND CHARLOTTE BAG",
+      "confidence": 41.5,
+      "lift": 9.93,
+      "strength": "Strong",
+      "support": 2.12
+    },
+    {
+      "if_buy": "PAPER CHAIN KIT 50'S CHRISTMAS",
+      "also_buy": "PAPER CHAIN KIT VINTAGE CHRISTMAS",
+      "confidence": 41.4,
+      "lift": 8.48,
+      "strength": "Strong",
+      "support": 3.15
+    },
+    {
+      "if_buy": "LUNCH BAG CARS BLUE",
+      "also_buy": "LUNCH BAG SPACEBOY DESIGN",
+      "confidence": 40.8,
+      "lift": 5.63,
+      "strength": "Strong",
+      "support": 2.93
+    },
+    {
+      "if_buy": "PACK OF 60 DINOSAUR CAKE CASES",
+      "also_buy": "60 TEATIME FAIRY CAKE CASES",
+      "confidence": 40.6,
+      "lift": 7.42,
+      "strength": "Strong",
+      "support": 2.06
+    },
+    {
+      "if_buy": "LUNCH BAG SUKI DESIGN",
+      "also_buy": "LUNCH BAG CARS BLUE",
+      "confidence": 40.6,
+      "lift": 5.65,
+      "strength": "Strong",
+      "support": 2.63
+    },
+    {
+      "if_buy": "LUNCH BAG SPACEBOY DESIGN",
+      "also_buy": "LUNCH BAG CARS BLUE",
+      "confidence": 40.4,
+      "lift": 5.63,
+      "strength": "Strong",
+      "support": 2.93
+    },
+    {
+      "if_buy": "LUNCH BAG SPACEBOY DESIGN",
+      "also_buy": "LUNCH BAG SUKI DESIGN",
+      "confidence": 40.4,
+      "lift": 6.24,
+      "strength": "Strong",
+      "support": 2.93
+    },
+    {
+      "if_buy": "LUNCH BAG SPACEBOY DESIGN",
+      "also_buy": "LUNCH BAG PINK POLKADOT",
+      "confidence": 40.4,
+      "lift": 6.21,
+      "strength": "Strong",
+      "support": 2.93
+    },
+    {
+      "if_buy": "LUNCH BAG CARS BLUE",
+      "also_buy": "LUNCH BAG PINK POLKADOT",
+      "confidence": 40.0,
+      "lift": 6.14,
+      "strength": "Strong",
+      "support": 2.88
+    },
+    {
+      "if_buy": "LUNCH BAG RED RETROSPOT",
+      "also_buy": "LUNCH BAG  BLACK SKULL.",
+      "confidence": 39.9,
+      "lift": 5.23,
+      "strength": "Strong",
+      "support": 3.58
+    },
+    {
+      "if_buy": "PACK OF 60 DINOSAUR CAKE CASES",
+      "also_buy": "PACK OF 72 SKULL CAKE CASES",
+      "confidence": 39.6,
+      "lift": 8.63,
+      "strength": "Strong",
+      "support": 2.01
+    },
+    {
+      "if_buy": "JAM MAKING SET WITH JARS",
+      "also_buy": "JAM MAKING SET PRINTED",
+      "confidence": 39.3,
+      "lift": 6.9,
+      "strength": "Strong",
+      "support": 2.44
+    },
+    {
+      "if_buy": "LUNCH BAG WOODLAND",
+      "also_buy": "LUNCH BAG CARS BLUE",
+      "confidence": 39.1,
+      "lift": 5.44,
+      "strength": "Strong",
+      "support": 2.39
+    },
+    {
+      "if_buy": "SPOTTY BUNTING",
+      "also_buy": "PARTY BUNTING",
+      "confidence": 39.0,
+      "lift": 4.18,
+      "strength": "Strong",
+      "support": 2.66
+    },
+    {
+      "if_buy": "LUNCH BAG RED RETROSPOT",
+      "also_buy": "LUNCH BAG PINK POLKADOT",
+      "confidence": 39.0,
+      "lift": 5.99,
+      "strength": "Strong",
+      "support": 3.5
+    },
+    {
+      "if_buy": "LUNCH BAG CARS BLUE",
+      "also_buy": "LUNCH BAG  BLACK SKULL.",
+      "confidence": 38.5,
+      "lift": 5.05,
+      "strength": "Strong",
+      "support": 2.77
+    },
+    {
+      "if_buy": "LUNCH BAG APPLE DESIGN",
+      "also_buy": "LUNCH BAG VINTAGE LEAF DESIGN",
+      "confidence": 38.3,
+      "lift": 7.94,
+      "strength": "Strong",
+      "support": 2.5
+    },
+    {
+      "if_buy": "LUNCH BAG APPLE DESIGN",
+      "also_buy": "LUNCH BAG SPACEBOY DESIGN",
+      "confidence": 37.9,
+      "lift": 5.23,
+      "strength": "Strong",
+      "support": 2.47
+    },
+    {
+      "if_buy": "LUNCH BAG WOODLAND",
+      "also_buy": "LUNCH BAG SUKI DESIGN",
+      "confidence": 37.8,
+      "lift": 5.83,
+      "strength": "Strong",
+      "support": 2.31
+    },
+    {
+      "if_buy": "LUNCH BAG  BLACK SKULL.",
+      "also_buy": "LUNCH BAG SUKI DESIGN",
+      "confidence": 37.7,
+      "lift": 5.82,
+      "strength": "Strong",
+      "support": 2.88
+    },
+    {
+      "if_buy": "60 TEATIME FAIRY CAKE CASES",
+      "also_buy": "PACK OF 60 DINOSAUR CAKE CASES",
+      "confidence": 37.6,
+      "lift": 7.42,
+      "strength": "Strong",
+      "support": 2.06
+    },
+    {
+      "if_buy": "LUNCH BAG APPLE DESIGN",
+      "also_buy": "LUNCH BAG ALPHABET DESIGN",
+      "confidence": 37.1,
+      "lift": 8.49,
+      "strength": "Strong",
+      "support": 2.41
+    },
+    {
+      "if_buy": "LUNCH BAG APPLE DESIGN",
+      "also_buy": "LUNCH BAG  BLACK SKULL.",
+      "confidence": 37.1,
+      "lift": 4.86,
+      "strength": "Strong",
+      "support": 2.41
+    },
+    {
+      "if_buy": "LUNCH BAG WOODLAND",
+      "also_buy": "LUNCH BAG PINK POLKADOT",
+      "confidence": 36.9,
+      "lift": 5.67,
+      "strength": "Strong",
+      "support": 2.25
+    },
+    {
+      "if_buy": "ALARM CLOCK BAKELIKE RED",
+      "also_buy": "ALARM CLOCK BAKELIKE PINK",
+      "confidence": 36.8,
+      "lift": 8.08,
+      "strength": "Strong",
+      "support": 2.39
+    },
+    {
+      "if_buy": "LUNCH BAG CARS BLUE",
+      "also_buy": "LUNCH BAG SUKI DESIGN",
+      "confidence": 36.6,
+      "lift": 5.65,
+      "strength": "Strong",
+      "support": 2.63
+    },
+    {
+      "if_buy": "PACK OF 72 RETROSPOT CAKE CASES",
+      "also_buy": "60 TEATIME FAIRY CAKE CASES",
+      "confidence": 36.6,
+      "lift": 6.68,
+      "strength": "Strong",
+      "support": 2.63
+    },
+    {
+      "if_buy": "LUNCH BAG SUKI DESIGN",
+      "also_buy": "LUNCH BAG PINK POLKADOT",
+      "confidence": 36.4,
+      "lift": 5.59,
+      "strength": "Strong",
+      "support": 2.36
+    },
+    {
+      "if_buy": "LUNCH BAG  BLACK SKULL.",
+      "also_buy": "LUNCH BAG CARS BLUE",
+      "confidence": 36.3,
+      "lift": 5.05,
+      "strength": "Strong",
+      "support": 2.77
+    },
+    {
+      "if_buy": "LUNCH BAG PINK POLKADOT",
+      "also_buy": "LUNCH BAG SUKI DESIGN",
+      "confidence": 36.2,
+      "lift": 5.59,
+      "strength": "Strong",
+      "support": 2.36
+    },
+    {
+      "if_buy": "LUNCH BAG WOODLAND",
+      "also_buy": "LUNCH BAG APPLE DESIGN",
+      "confidence": 36.0,
+      "lift": 5.53,
+      "strength": "Strong",
+      "support": 2.2
+    },
+    {
+      "if_buy": "HEART OF WICKER LARGE",
+      "also_buy": "WHITE HANGING HEART T-LIGHT HOLDER",
+      "confidence": 36.0,
+      "lift": 2.71,
+      "strength": "Strong",
+      "support": 2.09
+    },
+    {
+      "if_buy": "LUNCH BAG RED RETROSPOT",
+      "also_buy": "LUNCH BAG WOODLAND",
+      "confidence": 35.6,
+      "lift": 5.84,
+      "strength": "Strong",
+      "support": 3.2
+    },
+    {
+      "if_buy": "LUNCH BAG SUKI DESIGN",
+      "also_buy": "LUNCH BAG WOODLAND",
+      "confidence": 35.6,
+      "lift": 5.83,
+      "strength": "Strong",
+      "support": 2.31
+    },
+    {
+      "if_buy": "LUNCH BAG SPACEBOY DESIGN",
+      "also_buy": "LUNCH BAG DOLLY GIRL DESIGN",
+      "confidence": 35.2,
+      "lift": 8.77,
+      "strength": "Strong",
+      "support": 2.55
+    },
+    {
+      "if_buy": "LUNCH BAG RED RETROSPOT",
+      "also_buy": "LUNCH BAG CARS BLUE",
+      "confidence": 35.0,
+      "lift": 4.87,
+      "strength": "Strong",
+      "support": 3.15
+    },
+    {
+      "if_buy": "LUNCH BAG  BLACK SKULL.",
+      "also_buy": "LUNCH BAG WOODLAND",
+      "confidence": 34.9,
+      "lift": 5.71,
+      "strength": "Strong",
+      "support": 2.66
+    },
+    {
+      "if_buy": "PACK OF 72 RETROSPOT CAKE CASES",
+      "also_buy": "PACK OF 60 PINK PAISLEY CAKE CASES",
+      "confidence": 34.7,
+      "lift": 6.92,
+      "strength": "Strong",
+      "support": 2.5
+    },
+    {
+      "if_buy": "ALARM CLOCK BAKELIKE GREEN",
+      "also_buy": "ALARM CLOCK BAKELIKE PINK",
+      "confidence": 34.6,
+      "lift": 7.59,
+      "strength": "Strong",
+      "support": 2.25
+    },
+    {
+      "if_buy": "LUNCH BAG PINK POLKADOT",
+      "also_buy": "LUNCH BAG WOODLAND",
+      "confidence": 34.6,
+      "lift": 5.67,
+      "strength": "Strong",
+      "support": 2.25
+    },
+    {
+      "if_buy": "LUNCH BAG RED RETROSPOT",
+      "also_buy": "JUMBO BAG RED RETROSPOT",
+      "confidence": 34.4,
+      "lift": 3.2,
+      "strength": "Strong",
+      "support": 3.09
+    },
+    {
+      "if_buy": "LUNCH BAG RED RETROSPOT",
+      "also_buy": "LUNCH BAG SUKI DESIGN",
+      "confidence": 34.1,
+      "lift": 5.27,
+      "strength": "Strong",
+      "support": 3.07
+    },
+    {
+      "if_buy": "LUNCH BAG SPACEBOY DESIGN",
+      "also_buy": "LUNCH BAG APPLE DESIGN",
+      "confidence": 34.1,
+      "lift": 5.23,
+      "strength": "Strong",
+      "support": 2.47
+    },
+    {
+      "if_buy": "LUNCH BAG APPLE DESIGN",
+      "also_buy": "JUMBO BAG APPLES",
+      "confidence": 33.8,
+      "lift": 6.84,
+      "strength": "Strong",
+      "support": 2.2
+    },
+    {
+      "if_buy": "LUNCH BAG APPLE DESIGN",
+      "also_buy": "LUNCH BAG WOODLAND",
+      "confidence": 33.8,
+      "lift": 5.53,
+      "strength": "Strong",
+      "support": 2.2
+    },
+    {
+      "if_buy": "LUNCH BAG CARS BLUE",
+      "also_buy": "LUNCH BAG WOODLAND",
+      "confidence": 33.2,
+      "lift": 5.44,
+      "strength": "Strong",
+      "support": 2.39
+    },
+    {
+      "if_buy": "WOODEN PICTURE FRAME WHITE FINISH",
+      "also_buy": "WHITE HANGING HEART T-LIGHT HOLDER",
+      "confidence": 33.2,
+      "lift": 2.5,
+      "strength": "Strong",
+      "support": 2.09
+    },
+    {
+      "if_buy": "PACK OF 72 RETROSPOT CAKE CASES",
+      "also_buy": "PACK OF 72 SKULL CAKE CASES",
+      "confidence": 32.5,
+      "lift": 7.08,
+      "strength": "Strong",
+      "support": 2.33
+    },
+    {
+      "if_buy": "LUNCH BAG SUKI DESIGN",
+      "also_buy": "LUNCH BAG DOLLY GIRL DESIGN",
+      "confidence": 32.2,
+      "lift": 8.02,
+      "strength": "Strong",
+      "support": 2.09
+    },
+    {
+      "if_buy": "LUNCH BAG APPLE DESIGN",
+      "also_buy": "LUNCH BAG CARS BLUE",
+      "confidence": 32.1,
+      "lift": 4.46,
+      "strength": "Strong",
+      "support": 2.09
+    },
+    {
+      "if_buy": "LUNCH BAG  BLACK SKULL.",
+      "also_buy": "LUNCH BAG APPLE DESIGN",
+      "confidence": 31.7,
+      "lift": 4.86,
+      "strength": "Strong",
+      "support": 2.41
+    },
+    {
+      "if_buy": "LUNCH BAG APPLE DESIGN",
+      "also_buy": "LUNCH BAG PINK POLKADOT",
+      "confidence": 31.7,
+      "lift": 4.86,
+      "strength": "Strong",
+      "support": 2.06
+    },
+    {
+      "if_buy": "LUNCH BAG PINK POLKADOT",
+      "also_buy": "LUNCH BAG APPLE DESIGN",
+      "confidence": 31.7,
+      "lift": 4.86,
+      "strength": "Strong",
+      "support": 2.06
+    },
+    {
+      "if_buy": "LUNCH BAG SUKI DESIGN",
+      "also_buy": "LUNCH BAG ALPHABET DESIGN",
+      "confidence": 31.0,
+      "lift": 7.09,
+      "strength": "Strong",
+      "support": 2.01
+    },
+    {
+      "if_buy": "LUNCH BAG RED RETROSPOT",
+      "also_buy": "LUNCH BAG APPLE DESIGN",
+      "confidence": 30.8,
+      "lift": 4.73,
+      "strength": "Strong",
+      "support": 2.77
+    },
+    {
+      "if_buy": "JUMBO BAG RED RETROSPOT",
+      "also_buy": "JUMBO BAG PINK POLKADOT",
+      "confidence": 30.5,
+      "lift": 5.43,
+      "strength": "Strong",
+      "support": 3.28
+    }
+  ],
+  "products": [
+    "60 TEATIME FAIRY CAKE CASES",
+    "72 SWEETHEART FAIRY CAKE CASES",
+    "ALARM CLOCK BAKELIKE GREEN",
+    "ALARM CLOCK BAKELIKE PINK",
+    "ALARM CLOCK BAKELIKE RED",
+    "CHARLOTTE BAG SUKI DESIGN",
+    "COOK WITH WINE METAL SIGN",
+    "DOLLY GIRL LUNCH BOX",
+    "GARDENERS KNEELING PAD CUP OF TEA",
+    "GARDENERS KNEELING PAD KEEP CALM",
+    "GIN + TONIC DIET METAL SIGN",
+    "HAND WARMER OWL DESIGN",
+    "HAND WARMER SCOTTY DOG DESIGN",
+    "HEART OF WICKER LARGE",
+    "HEART OF WICKER SMALL",
+    "JAM MAKING SET PRINTED",
+    "JAM MAKING SET WITH JARS",
+    "JUMBO  BAG BAROQUE BLACK WHITE",
+    "JUMBO BAG APPLES",
+    "JUMBO BAG PINK POLKADOT",
+    "JUMBO BAG PINK VINTAGE PAISLEY",
+    "JUMBO BAG RED RETROSPOT",
+    "JUMBO SHOPPER VINTAGE RED PAISLEY",
+    "JUMBO STORAGE BAG SUKI",
+    "LUNCH BAG  BLACK SKULL.",
+    "LUNCH BAG ALPHABET DESIGN",
+    "LUNCH BAG APPLE DESIGN",
+    "LUNCH BAG CARS BLUE",
+    "LUNCH BAG DOLLY GIRL DESIGN",
+    "LUNCH BAG PINK POLKADOT",
+    "LUNCH BAG RED RETROSPOT",
+    "LUNCH BAG SPACEBOY DESIGN",
+    "LUNCH BAG SUKI DESIGN",
+    "LUNCH BAG VINTAGE LEAF DESIGN",
+    "LUNCH BAG WOODLAND",
+    "PACK OF 60 DINOSAUR CAKE CASES",
+    "PACK OF 60 PINK PAISLEY CAKE CASES",
+    "PACK OF 72 RETROSPOT CAKE CASES",
+    "PACK OF 72 SKULL CAKE CASES",
+    "PAPER CHAIN KIT 50'S CHRISTMAS",
+    "PAPER CHAIN KIT VINTAGE CHRISTMAS",
+    "PLASTERS IN TIN SPACEBOY",
+    "PLASTERS IN TIN WOODLAND ANIMALS",
+    "RED HANGING HEART T-LIGHT HOLDER",
+    "RED RETROSPOT CHARLOTTE BAG",
+    "SPACEBOY LUNCH BOX",
+    "SPOTTY BUNTING",
+    "WOODEN FRAME ANTIQUE WHITE",
+    "WOODEN PICTURE FRAME WHITE FINISH",
+    "WOODLAND CHARLOTTE BAG"
+  ],
+  "all_products": [
+    "6 RIBBONS RUSTIC CHARM",
+    "60 TEATIME FAIRY CAKE CASES",
+    "72 SWEETHEART FAIRY CAKE CASES",
+    "ALARM CLOCK BAKELIKE GREEN",
+    "ALARM CLOCK BAKELIKE PINK",
+    "ALARM CLOCK BAKELIKE RED",
+    "ANTIQUE SILVER T-LIGHT GLASS",
+    "ASSORTED COLOUR BIRD ORNAMENT",
+    "BAKING SET 9 PIECE RETROSPOT",
+    "CHARLOTTE BAG SUKI DESIGN",
+    "CHILLI LIGHTS",
+    "CHOCOLATE HOT WATER BOTTLE",
+    "CLOTHES PEGS RETROSPOT PACK 24",
+    "COOK WITH WINE METAL SIGN",
+    "DOLLY GIRL LUNCH BOX",
+    "DOORMAT KEEP CALM AND COME IN",
+    "DOORMAT RED RETROSPOT",
+    "GARDENERS KNEELING PAD CUP OF TEA",
+    "GARDENERS KNEELING PAD KEEP CALM",
+    "GIN + TONIC DIET METAL SIGN",
+    "GUMBALL COAT RACK",
+    "HAND OVER THE CHOCOLATE   SIGN",
+    "HAND WARMER OWL DESIGN",
+    "HAND WARMER SCOTTY DOG DESIGN",
+    "HEART OF WICKER LARGE",
+    "HEART OF WICKER SMALL",
+    "HOME BUILDING BLOCK WORD",
+    "HOT WATER BOTTLE KEEP CALM",
+    "JAM MAKING SET PRINTED",
+    "JAM MAKING SET WITH JARS",
+    "JUMBO  BAG BAROQUE BLACK WHITE",
+    "JUMBO BAG 50'S CHRISTMAS",
+    "JUMBO BAG ALPHABET",
+    "JUMBO BAG APPLES",
+    "JUMBO BAG PINK POLKADOT",
+    "JUMBO BAG PINK VINTAGE PAISLEY",
+    "JUMBO BAG RED RETROSPOT",
+    "JUMBO BAG VINTAGE DOILY",
+    "JUMBO BAG VINTAGE LEAF",
+    "JUMBO SHOPPER VINTAGE RED PAISLEY",
+    "JUMBO STORAGE BAG SUKI",
+    "LOVE BUILDING BLOCK WORD",
+    "LUNCH BAG  BLACK SKULL.",
+    "LUNCH BAG ALPHABET DESIGN",
+    "LUNCH BAG APPLE DESIGN",
+    "LUNCH BAG CARS BLUE",
+    "LUNCH BAG DOLLY GIRL DESIGN",
+    "LUNCH BAG PINK POLKADOT",
+    "LUNCH BAG RED RETROSPOT",
+    "LUNCH BAG SPACEBOY DESIGN",
+    "LUNCH BAG SUKI DESIGN",
+    "LUNCH BAG VINTAGE DOILY",
+    "LUNCH BAG VINTAGE LEAF DESIGN",
+    "LUNCH BAG WOODLAND",
+    "LUNCH BOX I LOVE LONDON",
+    "NATURAL SLATE HEART CHALKBOARD",
+    "PACK OF 20 NAPKINS PANTRY DESIGN",
+    "PACK OF 60 DINOSAUR CAKE CASES",
+    "PACK OF 60 PINK PAISLEY CAKE CASES",
+    "PACK OF 72 RETROSPOT CAKE CASES",
+    "PACK OF 72 SKULL CAKE CASES",
+    "PAPER BUNTING RETROSPOT",
+    "PAPER CHAIN KIT 50'S CHRISTMAS",
+    "PAPER CHAIN KIT VINTAGE CHRISTMAS",
+    "PARTY BUNTING",
+    "PINK CREAM FELT CRAFT TRINKET BOX",
+    "PLASTERS IN TIN CIRCUS PARADE",
+    "PLASTERS IN TIN SPACEBOY",
+    "PLASTERS IN TIN WOODLAND ANIMALS",
+    "PLEASE ONE PERSON METAL SIGN",
+    "POSTAGE",
+    "RABBIT NIGHT LIGHT",
+    "RECIPE BOX PANTRY YELLOW DESIGN",
+    "RED HANGING HEART T-LIGHT HOLDER",
+    "RED RETROSPOT CHARLOTTE BAG",
+    "RED TOADSTOOL LED NIGHT LIGHT",
+    "REGENCY CAKESTAND 3 TIER",
+    "RETROSPOT TEA SET CERAMIC 11 PC",
+    "REX CASH+CARRY JUMBO SHOPPER",
+    "ROUND SNACK BOXES SET OF4 WOODLAND",
+    "SCOTTIE DOG HOT WATER BOTTLE",
+    "SET OF 3 CAKE TINS PANTRY DESIGN",
+    "SET OF 3 REGENCY CAKE TINS",
+    "SET OF 4 PANTRY JELLY MOULDS",
+    "SET OF 6 SPICE TINS PANTRY DESIGN",
+    "SET OF 60 PANTRY DESIGN CAKE CASES",
+    "SET/20 RED RETROSPOT PAPER NAPKINS",
+    "SET/5 RED RETROSPOT LID GLASS BOWLS",
+    "SMALL WHITE HEART OF WICKER",
+    "SPACEBOY LUNCH BOX",
+    "SPOTTY BUNTING",
+    "STRAWBERRY LUNCH BOX WITH CUTLERY",
+    "TRADITIONAL KNITTING NANCY",
+    "VICTORIAN GLASS HANGING T-LIGHT",
+    "VINTAGE SNAP CARDS",
+    "WHITE HANGING HEART T-LIGHT HOLDER",
+    "WOOD BLACK BOARD ANT WHITE FINISH",
+    "WOODEN FRAME ANTIQUE WHITE",
+    "WOODEN PICTURE FRAME WHITE FINISH",
+    "WOODLAND CHARLOTTE BAG"
+  ],
+  "partners": {
+    "GARDENERS KNEELING PAD CUP OF TEA": [
+      {
+        "product": "GARDENERS KNEELING PAD KEEP CALM",
+        "confidence": 69.6,
+        "lift": 13.51,
+        "strength": "Strong"
+      }
+    ],
+    "DOLLY GIRL LUNCH BOX": [
+      {
+        "product": "SPACEBOY LUNCH BOX",
+        "confidence": 68.0,
+        "lift": 13.78,
+        "strength": "Strong"
+      }
+    ],
+    "RED HANGING HEART T-LIGHT HOLDER": [
+      {
+        "product": "WHITE HANGING HEART T-LIGHT HOLDER",
+        "confidence": 67.4,
+        "lift": 5.07,
+        "strength": "Strong"
+      }
+    ],
+    "HAND WARMER SCOTTY DOG DESIGN": [
+      {
+        "product": "HAND WARMER OWL DESIGN",
+        "confidence": 65.5,
+        "lift": 12.39,
+        "strength": "Strong"
+      }
+    ],
+    "ALARM CLOCK BAKELIKE RED": [
+      {
+        "product": "ALARM CLOCK BAKELIKE GREEN",
+        "confidence": 64.9,
+        "lift": 9.96,
+        "strength": "Strong"
+      },
+      {
+        "product": "ALARM CLOCK BAKELIKE PINK",
+        "confidence": 36.8,
+        "lift": 8.08,
+        "strength": "Strong"
+      }
+    ],
+    "ALARM CLOCK BAKELIKE GREEN": [
+      {
+        "product": "ALARM CLOCK BAKELIKE RED",
+        "confidence": 64.6,
+        "lift": 9.96,
+        "strength": "Strong"
+      },
+      {
+        "product": "ALARM CLOCK BAKELIKE PINK",
+        "confidence": 34.6,
+        "lift": 7.59,
+        "strength": "Strong"
+      }
+    ],
+    "PAPER CHAIN KIT VINTAGE CHRISTMAS": [
+      {
+        "product": "PAPER CHAIN KIT 50'S CHRISTMAS",
+        "confidence": 64.4,
+        "lift": 8.48,
+        "strength": "Strong"
+      }
+    ],
+    "SPACEBOY LUNCH BOX": [
+      {
+        "product": "DOLLY GIRL LUNCH BOX",
+        "confidence": 64.3,
+        "lift": 13.78,
+        "strength": "Strong"
+      }
+    ],
+    "LUNCH BAG DOLLY GIRL DESIGN": [
+      {
+        "product": "LUNCH BAG SPACEBOY DESIGN",
+        "confidence": 63.5,
+        "lift": 8.77,
+        "strength": "Strong"
+      },
+      {
+        "product": "LUNCH BAG RED RETROSPOT",
+        "confidence": 59.5,
+        "lift": 6.62,
+        "strength": "Strong"
+      },
+      {
+        "product": "LUNCH BAG SUKI DESIGN",
+        "confidence": 52.0,
+        "lift": 8.02,
+        "strength": "Strong"
+      }
+    ],
+    "WOODEN FRAME ANTIQUE WHITE": [
+      {
+        "product": "WOODEN PICTURE FRAME WHITE FINISH",
+        "confidence": 60.0,
+        "lift": 9.53,
+        "strength": "Strong"
+      }
+    ],
+    "JUMBO BAG PINK POLKADOT": [
+      {
+        "product": "JUMBO BAG RED RETROSPOT",
+        "confidence": 58.5,
+        "lift": 5.43,
+        "strength": "Strong"
+      }
+    ],
+    "GARDENERS KNEELING PAD KEEP CALM": [
+      {
+        "product": "GARDENERS KNEELING PAD CUP OF TEA",
+        "confidence": 57.9,
+        "lift": 13.51,
+        "strength": "Strong"
+      }
+    ],
+    "PACK OF 60 PINK PAISLEY CAKE CASES": [
+      {
+        "product": "60 TEATIME FAIRY CAKE CASES",
+        "confidence": 56.8,
+        "lift": 10.36,
+        "strength": "Strong"
+      },
+      {
+        "product": "PACK OF 72 RETROSPOT CAKE CASES",
+        "confidence": 49.7,
+        "lift": 6.92,
+        "strength": "Strong"
+      }
+    ],
+    "LUNCH BAG ALPHABET DESIGN": [
+      {
+        "product": "LUNCH BAG APPLE DESIGN",
+        "confidence": 55.3,
+        "lift": 8.49,
+        "strength": "Strong"
+      },
+      {
+        "product": "LUNCH BAG SUKI DESIGN",
+        "confidence": 46.0,
+        "lift": 7.09,
+        "strength": "Strong"
+      }
+    ],
+    "LUNCH BAG PINK POLKADOT": [
+      {
+        "product": "LUNCH BAG RED RETROSPOT",
+        "confidence": 53.8,
+        "lift": 5.99,
+        "strength": "Strong"
+      },
+      {
+        "product": "LUNCH BAG  BLACK SKULL.",
+        "confidence": 50.0,
+        "lift": 6.56,
+        "strength": "Strong"
+      },
+      {
+        "product": "LUNCH BAG SPACEBOY DESIGN",
+        "confidence": 45.0,
+        "lift": 6.21,
+        "strength": "Strong"
+      },
+      {
+        "product": "LUNCH BAG CARS BLUE",
+        "confidence": 44.2,
+        "lift": 6.14,
+        "strength": "Strong"
+      },
+      {
+        "product": "LUNCH BAG SUKI DESIGN",
+        "confidence": 36.2,
+        "lift": 5.59,
+        "strength": "Strong"
+      }
+    ],
+    "JUMBO BAG PINK VINTAGE PAISLEY": [
+      {
+        "product": "JUMBO BAG RED RETROSPOT",
+        "confidence": 53.7,
+        "lift": 4.99,
+        "strength": "Strong"
+      }
+    ],
+    "COOK WITH WINE METAL SIGN": [
+      {
+        "product": "GIN + TONIC DIET METAL SIGN",
+        "confidence": 53.7,
+        "lift": 10.2,
+        "strength": "Strong"
+      }
+    ],
+    "LUNCH BAG WOODLAND": [
+      {
+        "product": "LUNCH BAG SPACEBOY DESIGN",
+        "confidence": 53.3,
+        "lift": 7.36,
+        "strength": "Strong"
+      },
+      {
+        "product": "LUNCH BAG RED RETROSPOT",
+        "confidence": 52.4,
+        "lift": 5.84,
+        "strength": "Strong"
+      },
+      {
+        "product": "LUNCH BAG  BLACK SKULL.",
+        "confidence": 43.6,
+        "lift": 5.71,
+        "strength": "Strong"
+      },
+      {
+        "product": "LUNCH BAG CARS BLUE",
+        "confidence": 39.1,
+        "lift": 5.44,
+        "strength": "Strong"
+      },
+      {
+        "product": "LUNCH BAG SUKI DESIGN",
+        "confidence": 37.8,
+        "lift": 5.83,
+        "strength": "Strong"
+      }
+    ],
+    "PLASTERS IN TIN WOODLAND ANIMALS": [
+      {
+        "product": "PLASTERS IN TIN SPACEBOY",
+        "confidence": 53.2,
+        "lift": 12.58,
+        "strength": "Strong"
+      }
+    ],
+    "PLASTERS IN TIN SPACEBOY": [
+      {
+        "product": "PLASTERS IN TIN WOODLAND ANIMALS",
+        "confidence": 52.6,
+        "lift": 12.58,
+        "strength": "Strong"
+      }
+    ],
+    "ALARM CLOCK BAKELIKE PINK": [
+      {
+        "product": "ALARM CLOCK BAKELIKE RED",
+        "confidence": 52.4,
+        "lift": 8.08,
+        "strength": "Strong"
+      },
+      {
+        "product": "ALARM CLOCK BAKELIKE GREEN",
+        "confidence": 49.4,
+        "lift": 7.59,
+        "strength": "Strong"
+      }
+    ],
+    "LUNCH BAG SPACEBOY DESIGN": [
+      {
+        "product": "LUNCH BAG RED RETROSPOT",
+        "confidence": 52.1,
+        "lift": 5.8,
+        "strength": "Strong"
+      },
+      {
+        "product": "LUNCH BAG  BLACK SKULL.",
+        "confidence": 45.7,
+        "lift": 5.99,
+        "strength": "Strong"
+      },
+      {
+        "product": "LUNCH BAG WOODLAND",
+        "confidence": 44.9,
+        "lift": 7.36,
+        "strength": "Strong"
+      },
+      {
+        "product": "LUNCH BAG CARS BLUE",
+        "confidence": 40.4,
+        "lift": 5.63,
+        "strength": "Strong"
+      },
+      {
+        "product": "LUNCH BAG SUKI DESIGN",
+        "confidence": 40.4,
+        "lift": 6.24,
+        "strength": "Strong"
+      }
+    ],
+    "60 TEATIME FAIRY CAKE CASES": [
+      {
+        "product": "PACK OF 60 PINK PAISLEY CAKE CASES",
+        "confidence": 52.0,
+        "lift": 10.36,
+        "strength": "Strong"
+      },
+      {
+        "product": "PACK OF 72 RETROSPOT CAKE CASES",
+        "confidence": 48.0,
+        "lift": 6.68,
+        "strength": "Strong"
+      },
+      {
+        "product": "72 SWEETHEART FAIRY CAKE CASES",
+        "confidence": 44.1,
+        "lift": 9.44,
+        "strength": "Strong"
+      },
+      {
+        "product": "PACK OF 60 DINOSAUR CAKE CASES",
+        "confidence": 37.6,
+        "lift": 7.42,
+        "strength": "Strong"
+      }
+    ],
+    "72 SWEETHEART FAIRY CAKE CASES": [
+      {
+        "product": "60 TEATIME FAIRY CAKE CASES",
+        "confidence": 51.7,
+        "lift": 9.44,
+        "strength": "Strong"
+      },
+      {
+        "product": "PACK OF 72 RETROSPOT CAKE CASES",
+        "confidence": 43.0,
+        "lift": 5.98,
+        "strength": "Strong"
+      }
+    ],
+    "WOODEN PICTURE FRAME WHITE FINISH": [
+      {
+        "product": "WOODEN FRAME ANTIQUE WHITE",
+        "confidence": 51.7,
+        "lift": 9.53,
+        "strength": "Strong"
+      },
+      {
+        "product": "WHITE HANGING HEART T-LIGHT HOLDER",
+        "confidence": 33.2,
+        "lift": 2.5,
+        "strength": "Strong"
+      }
+    ],
+    "LUNCH BAG VINTAGE LEAF DESIGN": [
+      {
+        "product": "LUNCH BAG APPLE DESIGN",
+        "confidence": 51.7,
+        "lift": 7.94,
+        "strength": "Strong"
+      },
+      {
+        "product": "LUNCH BAG RED RETROSPOT",
+        "confidence": 42.1,
+        "lift": 4.69,
+        "strength": "Strong"
+      }
+    ],
+    "HEART OF WICKER LARGE": [
+      {
+        "product": "HEART OF WICKER SMALL",
+        "confidence": 51.4,
+        "lift": 7.43,
+        "strength": "Strong"
+      },
+      {
+        "product": "WHITE HANGING HEART T-LIGHT HOLDER",
+        "confidence": 36.0,
+        "lift": 2.71,
+        "strength": "Strong"
+      }
+    ],
+    "PACK OF 72 SKULL CAKE CASES": [
+      {
+        "product": "PACK OF 72 RETROSPOT CAKE CASES",
+        "confidence": 50.9,
+        "lift": 7.08,
+        "strength": "Strong"
+      },
+      {
+        "product": "PACK OF 60 DINOSAUR CAKE CASES",
+        "confidence": 43.8,
+        "lift": 8.63,
+        "strength": "Strong"
+      }
+    ],
+    "WOODLAND CHARLOTTE BAG": [
+      {
+        "product": "RED RETROSPOT CHARLOTTE BAG",
+        "confidence": 50.6,
+        "lift": 9.93,
+        "strength": "Strong"
+      }
+    ],
+    "JUMBO  BAG BAROQUE BLACK WHITE": [
+      {
+        "product": "JUMBO BAG RED RETROSPOT",
+        "confidence": 50.3,
+        "lift": 4.67,
+        "strength": "Strong"
+      }
+    ],
+    "CHARLOTTE BAG SUKI DESIGN": [
+      {
+        "product": "RED RETROSPOT CHARLOTTE BAG",
+        "confidence": 50.0,
+        "lift": 9.8,
+        "strength": "Strong"
+      }
+    ],
+    "HAND WARMER OWL DESIGN": [
+      {
+        "product": "HAND WARMER SCOTTY DOG DESIGN",
+        "confidence": 49.7,
+        "lift": 12.39,
+        "strength": "Strong"
+      }
+    ],
+    "JUMBO STORAGE BAG SUKI": [
+      {
+        "product": "JUMBO BAG RED RETROSPOT",
+        "confidence": 49.7,
+        "lift": 4.62,
+        "strength": "Strong"
+      }
+    ],
+    "JUMBO BAG APPLES": [
+      {
+        "product": "JUMBO BAG RED RETROSPOT",
+        "confidence": 47.8,
+        "lift": 4.44,
+        "strength": "Strong"
+      },
+      {
+        "product": "LUNCH BAG APPLE DESIGN",
+        "confidence": 44.5,
+        "lift": 6.84,
+        "strength": "Strong"
+      }
+    ],
+    "JUMBO SHOPPER VINTAGE RED PAISLEY": [
+      {
+        "product": "JUMBO BAG RED RETROSPOT",
+        "confidence": 47.4,
+        "lift": 4.4,
+        "strength": "Strong"
+      }
+    ],
+    "LUNCH BAG SUKI DESIGN": [
+      {
+        "product": "LUNCH BAG RED RETROSPOT",
+        "confidence": 47.3,
+        "lift": 5.27,
+        "strength": "Strong"
+      },
+      {
+        "product": "LUNCH BAG SPACEBOY DESIGN",
+        "confidence": 45.2,
+        "lift": 6.24,
+        "strength": "Strong"
+      },
+      {
+        "product": "LUNCH BAG  BLACK SKULL.",
+        "confidence": 44.4,
+        "lift": 5.82,
+        "strength": "Strong"
+      },
+      {
+        "product": "LUNCH BAG APPLE DESIGN",
+        "confidence": 42.7,
+        "lift": 6.55,
+        "strength": "Strong"
+      },
+      {
+        "product": "LUNCH BAG CARS BLUE",
+        "confidence": 40.6,
+        "lift": 5.65,
+        "strength": "Strong"
+      }
+    ],
+    "LUNCH BAG  BLACK SKULL.": [
+      {
+        "product": "LUNCH BAG RED RETROSPOT",
+        "confidence": 47.0,
+        "lift": 5.23,
+        "strength": "Strong"
+      },
+      {
+        "product": "LUNCH BAG SPACEBOY DESIGN",
+        "confidence": 43.4,
+        "lift": 5.99,
+        "strength": "Strong"
+      },
+      {
+        "product": "LUNCH BAG PINK POLKADOT",
+        "confidence": 42.7,
+        "lift": 6.56,
+        "strength": "Strong"
+      },
+      {
+        "product": "LUNCH BAG SUKI DESIGN",
+        "confidence": 37.7,
+        "lift": 5.82,
+        "strength": "Strong"
+      },
+      {
+        "product": "LUNCH BAG CARS BLUE",
+        "confidence": 36.3,
+        "lift": 5.05,
+        "strength": "Strong"
+      }
+    ],
+    "GIN + TONIC DIET METAL SIGN": [
+      {
+        "product": "COOK WITH WINE METAL SIGN",
+        "confidence": 45.4,
+        "lift": 10.2,
+        "strength": "Strong"
+      }
+    ],
+    "LUNCH BAG CARS BLUE": [
+      {
+        "product": "LUNCH BAG RED RETROSPOT",
+        "confidence": 43.8,
+        "lift": 4.87,
+        "strength": "Strong"
+      },
+      {
+        "product": "LUNCH BAG SPACEBOY DESIGN",
+        "confidence": 40.8,
+        "lift": 5.63,
+        "strength": "Strong"
+      },
+      {
+        "product": "LUNCH BAG PINK POLKADOT",
+        "confidence": 40.0,
+        "lift": 6.14,
+        "strength": "Strong"
+      },
+      {
+        "product": "LUNCH BAG  BLACK SKULL.",
+        "confidence": 38.5,
+        "lift": 5.05,
+        "strength": "Strong"
+      },
+      {
+        "product": "LUNCH BAG SUKI DESIGN",
+        "confidence": 36.6,
+        "lift": 5.65,
+        "strength": "Strong"
+      }
+    ],
+    "HEART OF WICKER SMALL": [
+      {
+        "product": "HEART OF WICKER LARGE",
+        "confidence": 43.1,
+        "lift": 7.43,
+        "strength": "Strong"
+      }
+    ],
+    "JAM MAKING SET PRINTED": [
+      {
+        "product": "JAM MAKING SET WITH JARS",
+        "confidence": 42.9,
+        "lift": 6.9,
+        "strength": "Strong"
+      }
+    ],
+    "RED RETROSPOT CHARLOTTE BAG": [
+      {
+        "product": "CHARLOTTE BAG SUKI DESIGN",
+        "confidence": 42.6,
+        "lift": 9.8,
+        "strength": "Strong"
+      },
+      {
+        "product": "WOODLAND CHARLOTTE BAG",
+        "confidence": 41.5,
+        "lift": 9.93,
+        "strength": "Strong"
+      }
+    ],
+    "LUNCH BAG APPLE DESIGN": [
+      {
+        "product": "LUNCH BAG RED RETROSPOT",
+        "confidence": 42.5,
+        "lift": 4.73,
+        "strength": "Strong"
+      },
+      {
+        "product": "LUNCH BAG SUKI DESIGN",
+        "confidence": 42.5,
+        "lift": 6.55,
+        "strength": "Strong"
+      },
+      {
+        "product": "LUNCH BAG VINTAGE LEAF DESIGN",
+        "confidence": 38.3,
+        "lift": 7.94,
+        "strength": "Strong"
+      },
+      {
+        "product": "LUNCH BAG SPACEBOY DESIGN",
+        "confidence": 37.9,
+        "lift": 5.23,
+        "strength": "Strong"
+      },
+      {
+        "product": "LUNCH BAG ALPHABET DESIGN",
+        "confidence": 37.1,
+        "lift": 8.49,
+        "strength": "Strong"
+      }
+    ],
+    "LUNCH BAG RED RETROSPOT": [
+      {
+        "product": "LUNCH BAG SPACEBOY DESIGN",
+        "confidence": 42.0,
+        "lift": 5.8,
+        "strength": "Strong"
+      },
+      {
+        "product": "LUNCH BAG  BLACK SKULL.",
+        "confidence": 39.9,
+        "lift": 5.23,
+        "strength": "Strong"
+      },
+      {
+        "product": "LUNCH BAG PINK POLKADOT",
+        "confidence": 39.0,
+        "lift": 5.99,
+        "strength": "Strong"
+      },
+      {
+        "product": "LUNCH BAG WOODLAND",
+        "confidence": 35.6,
+        "lift": 5.84,
+        "strength": "Strong"
+      },
+      {
+        "product": "LUNCH BAG CARS BLUE",
+        "confidence": 35.0,
+        "lift": 4.87,
+        "strength": "Strong"
+      }
+    ],
+    "PACK OF 60 DINOSAUR CAKE CASES": [
+      {
+        "product": "PACK OF 72 RETROSPOT CAKE CASES",
+        "confidence": 41.7,
+        "lift": 5.8,
+        "strength": "Strong"
+      },
+      {
+        "product": "60 TEATIME FAIRY CAKE CASES",
+        "confidence": 40.6,
+        "lift": 7.42,
+        "strength": "Strong"
+      },
+      {
+        "product": "PACK OF 72 SKULL CAKE CASES",
+        "confidence": 39.6,
+        "lift": 8.63,
+        "strength": "Strong"
+      }
+    ],
+    "PAPER CHAIN KIT 50'S CHRISTMAS": [
+      {
+        "product": "PAPER CHAIN KIT VINTAGE CHRISTMAS",
+        "confidence": 41.4,
+        "lift": 8.48,
+        "strength": "Strong"
+      }
+    ],
+    "JAM MAKING SET WITH JARS": [
+      {
+        "product": "JAM MAKING SET PRINTED",
+        "confidence": 39.3,
+        "lift": 6.9,
+        "strength": "Strong"
+      }
+    ],
+    "SPOTTY BUNTING": [
+      {
+        "product": "PARTY BUNTING",
+        "confidence": 39.0,
+        "lift": 4.18,
+        "strength": "Strong"
+      }
+    ],
+    "PACK OF 72 RETROSPOT CAKE CASES": [
+      {
+        "product": "60 TEATIME FAIRY CAKE CASES",
+        "confidence": 36.6,
+        "lift": 6.68,
+        "strength": "Strong"
+      },
+      {
+        "product": "PACK OF 60 PINK PAISLEY CAKE CASES",
+        "confidence": 34.7,
+        "lift": 6.92,
+        "strength": "Strong"
+      },
+      {
+        "product": "PACK OF 72 SKULL CAKE CASES",
+        "confidence": 32.5,
+        "lift": 7.08,
+        "strength": "Strong"
+      }
+    ],
+    "JUMBO BAG RED RETROSPOT": [
+      {
+        "product": "JUMBO BAG PINK POLKADOT",
+        "confidence": 30.5,
+        "lift": 5.43,
+        "strength": "Strong"
+      }
+    ]
+  },
+  "heatmap": {
+    "products": [
+      "WHITE HANGING HEART T-LIGHT HOLDER",
+      "JUMBO BAG RED RETROSPOT",
+      "REGENCY CAKESTAND 3 TIER",
+      "PARTY BUNTING",
+      "LUNCH BAG RED RETROSPOT",
+      "ASSORTED COLOUR BIRD ORNAMENT",
+      "LUNCH BAG  BLACK SKULL.",
+      "PAPER CHAIN KIT 50'S CHRISTMAS",
+      "PACK OF 72 RETROSPOT CAKE CASES",
+      "LUNCH BAG CARS BLUE",
+      "LUNCH BAG SPACEBOY DESIGN",
+      "HEART OF WICKER SMALL",
+      "SET OF 3 CAKE TINS PANTRY DESIGN",
+      "SET OF 4 PANTRY JELLY MOULDS",
+      "SPOTTY BUNTING"
+    ],
+    "matrix": [
+      [
+        490,
+        63,
+        52,
+        78,
+        58,
+        63,
+        52,
+        36,
+        43,
+        40,
+        53,
+        72,
+        44,
+        48,
+        45
+      ],
+      [
+        63,
+        397,
+        36,
+        47,
+        114,
+        36,
+        71,
+        27,
+        50,
+        78,
+        64,
+        24,
+        35,
+        44,
+        34
+      ],
+      [
+        52,
+        36,
+        361,
+        56,
+        32,
+        43,
+        30,
+        18,
+        39,
+        23,
+        31,
+        16,
+        42,
+        36,
+        28
+      ],
+      [
+        78,
+        47,
+        56,
+        344,
+        54,
+        51,
+        38,
+        12,
+        34,
+        29,
+        40,
+        24,
+        47,
+        40,
+        98
+      ],
+      [
+        58,
+        114,
+        32,
+        54,
+        331,
+        34,
+        132,
+        20,
+        48,
+        116,
+        139,
+        25,
+        33,
+        37,
+        43
+      ],
+      [
+        63,
+        36,
+        43,
+        51,
+        34,
+        304,
+        28,
+        20,
+        32,
+        23,
+        26,
+        20,
+        34,
+        26,
+        36
+      ],
+      [
+        52,
+        71,
+        30,
+        38,
+        132,
+        28,
+        281,
+        20,
+        43,
+        102,
+        122,
+        21,
+        21,
+        36,
+        38
+      ],
+      [
+        36,
+        27,
+        18,
+        12,
+        20,
+        20,
+        20,
+        280,
+        28,
+        20,
+        16,
+        20,
+        20,
+        21,
+        19
+      ],
+      [
+        43,
+        50,
+        39,
+        34,
+        48,
+        32,
+        43,
+        28,
+        265,
+        33,
+        37,
+        21,
+        39,
+        39,
+        29
+      ],
+      [
+        40,
+        78,
+        23,
+        29,
+        116,
+        23,
+        102,
+        20,
+        33,
+        265,
+        108,
+        25,
+        26,
+        34,
+        39
+      ],
+      [
+        53,
+        64,
+        31,
+        40,
+        139,
+        26,
+        122,
+        16,
+        37,
+        108,
+        267,
+        20,
+        21,
+        38,
+        32
+      ],
+      [
+        72,
+        24,
+        16,
+        24,
+        25,
+        20,
+        21,
+        20,
+        21,
+        25,
+        20,
+        255,
+        21,
+        13,
+        24
+      ],
+      [
+        44,
+        35,
+        42,
+        47,
+        33,
+        34,
+        21,
+        20,
+        39,
+        26,
+        21,
+        21,
+        255,
+        51,
+        37
+      ],
+      [
+        48,
+        44,
+        36,
+        40,
+        37,
+        26,
+        36,
+        21,
+        39,
+        34,
+        38,
+        13,
+        51,
+        252,
+        42
+      ],
+      [
+        45,
+        34,
+        28,
+        98,
+        43,
+        36,
+        38,
+        19,
+        29,
+        39,
+        32,
+        24,
+        37,
+        42,
+        251
+      ]
+    ]
+  },
+  "min_support": 0.02,
+  "baskets": 3686
+}

@@ -1,0 +1,372 @@
+===== PAGE 1 =====
+BRD: ShopSense Analytics
+Business Requirements Document for the AI coder. Stats & Probability, Software 
+Engineering 6th semester project. Prepared 16 Dec 2026.
+1. Instructions to the AI coder (read first)
+Build the whole project in about 2 hours. Favor a working, polished MVP over extra 
+features. Do the Must-have items first, then Stretch items only if time remains.
+Do not ask clarifying questions. Where this document is silent, choose the simplest 
+option and note it in the README.
+Keep the code well-structured, commented, and readable (student-level project, but 
+it must look like a real product).
+Before downloading anything, check whether the raw CSVs already exist in 
+backend/data/raw/ . Only download if they are missing.
+Verify real column names after loading each dataset (print df.columns ) and adapt. 
+Do not assume.
+Do not add statistics topics beyond the 14 listed in section 8.
+2. Project summary
+ShopSense Analytics is a web app that analyzes ecommerce shopper behavior and shows 
+the results in plain language for everyday (non-technical) business users. All technical 
+statistics live on one separate page called Insights, which is where the teacher will look 
+for the course topics.
+Users: small business owners and managers (primary), the course teacher (Insights 
+page).
+Goals
+1. Show five behavior analyses (Customer Groups, Buy Chance, Lost Carts, Return Risk, 
+Bought Together) with simple visuals and plain-language takeaways.
+2. Demonstrate all 14 course statistics topics on real data.
+3. Run the entire app (backend and frontend) from one click on Windows.
+Out of scope: user accounts or login, database server, cloud deployment, real-time data, 
+mobile app, any deep learning.
+1 / 12
+===== PAGE 2 =====
+3. Datasets (both from the UCI Machine Learning Repository, CC 
+BY 4.0)
+# Dataset Page Direct CSV Fallback
+1 Online Retail (UK retailer, 2010-
+2011, about 541,909 rows)
+https://archive.ics.uci.edu/data
+set/352/online+retail
+https://archive.ics.uci.edu/stati
+c/public/352/data.csv
+ucimlrepo.fetch_uci
+repo(id=352)
+2 Online Shoppers Purchasing 
+Intention (12,330 sessions, 
+about 1 MB)
+https://archive.ics.uci.edu/data
+set/468/online+shoppers+pur
+chasing+intention+dataset
+https://archive.ics.uci.edu/stati
+c/public/468/data.csv
+ucimlrepo.fetch_uci
+repo(id=468)
+Citations (show in app footer and README):
+Chen, D. (2015). Online Retail [Dataset]. UCI Machine Learning Repository. 
+https://doi.org/10.24432/C5BW33
+Sakar, C. & Kastro, Y. (2018). Online Shoppers Purchasing Intention Dataset [Dataset]. 
+UCI Machine Learning Repository. https://doi.org/10.24432/C5F88Q
+Expected columns (verify on load)
+Online Retail: InvoiceNo, StockCode, Description, Quantity, InvoiceDate, UnitPrice, 
+CustomerID, Country. An InvoiceNo starting with "C" is a cancellation.
+Online Shoppers: Administrative, Administrative_Duration, Informational, 
+Informational_Duration, ProductRelated, ProductRelated_Duration, BounceRates, 
+ExitRates, PageValues, SpecialDay, Month, OperatingSystems, Browser, Region, 
+TrafficType, VisitorType, Weekend, Revenue (the target: did the session end in a 
+purchase).
+Script: backend/scripts/download_data.py  downloads both CSVs into 
+backend/data/raw/  (skip if present), tries the direct URL first and ucimlrepo  second, 
+and prints row counts and columns.
+4. Data preparation ( backend/data_prep.py )
+Online Retail
+1. Drop rows with missing CustomerID. Parse InvoiceDate. Strip whitespace from 
+Description.
+2. Flag is_cancel = InvoiceNo starts with "C" .
+3. Remove rows with UnitPrice <= 0.
+2 / 12
+===== PAGE 3 =====
+4. Sample about 1,000 random customers (fixed seed 42) and keep all of their rows 
+(cancellations included). Target: roughly 100k rows or fewer.
+5. Create line_total = Quantity * UnitPrice  for non-cancelled rows.
+6. Save to backend/data/clean/retail_sample.csv .
+Online Shoppers
+1. Use all rows. Convert Revenue and Weekend to 0/1. Save to 
+backend/data/clean/sessions.csv .
+5. Modules and requirements
+Every module has a short plain-language headline on its page, for example "Your 
+Champions bring in 41% of revenue". Numbers are computed, never hard-coded.
+5.1 Customer Groups (RFM segmentation) — Must
+Reference date = last invoice date + 1 day.
+Per customer (non-cancelled invoices only): Recency (days since last purchase), 
+Frequency (unique invoices), Monetary (total spend).
+Score each metric 1-4 using quartiles ( pd.qcut , Recency reversed so recent = 4; use 
+rank(method="first")  for Frequency to avoid ties).
+Assign one group using this priority order (first match wins):
+1. Champions: R >= 3 and F >= 4 and M >= 4
+2. Loyal: F >= 3 and R >= 3
+3. Big Spenders: M = 4
+4. New: F = 1 and R >= 3
+5. At Risk: R <= 2 and F >= 3
+6. Lost: everything else
+Visuals: group donut chart (customer share), bar chart (revenue share per group), 
+scatter of Frequency vs Monetary colored by group, and a table (group, customers, 
+average spend, average days since last order, one-line advice such as "Send a thank-
+you offer").
+A "Find a customer" box: enter a customer ID, see their group.
+3 / 12
+===== PAGE 4 =====
+5.2 Buy Chance (purchase probability) — Must
+Dataset: Online Shoppers. Target: Revenue.
+Model: logistic regression (scikit-learn Pipeline with scaling and one-hot encoding). 
+Handle imbalance with class_weight="balanced" . Optional comparison with 
+RandomForest; save the better one by ROC-AUC.
+Features used by the model: ProductRelated, ProductRelated_Duration, 
+BounceRates, ExitRates, PageValues, SpecialDay, Month, VisitorType, Weekend.
+Friendly form (users must not see technical names):
+"Products viewed" (number) -> ProductRelated
+"Minutes browsing" (number) -> ProductRelated_Duration (x60)
+"Visitor" (New / Returning) -> VisitorType
+"Month" and "Weekend?" toggle
+"Viewed high-value pages?" (Yes/No) -> PageValues (Yes = median of non-zero 
+PageValues, No = 0)
+Remaining features default to dataset medians.
+Result: animated gauge with the percentage, the label Low / Medium / High (below 
+30%, 30-60%, above 60%), and one plain sentence.
+Also show Key Factors: a simple horizontal bar chart of the top 5 drivers with friendly 
+names.
+Save: models/buy_chance.joblib , results/buy_chance.json  (metrics, factors, 
+defaults).
+5.3 Lost Carts (drop-off funnel) — Must
+The dataset has no real cart events. Build an honest session funnel and label stages 
+exactly: Visited (all sessions) -> Browsed Products (ProductRelated >= 1 and 
+BounceRates < 1) -> High Interest (PageValues > 0) -> Bought (Revenue = 1).
+Visuals: funnel chart with counts and % lost at each step, bar chart of "lost share" by 
+Month and by Visitor type (New / Returning), and a headline such as "Most shoppers 
+leave before showing high interest".
+Add a small note on the page: "Based on website visit data, not actual cart clicks."
+5.4 Return Risk (cancellation probability) — Must
+Dataset: Online Retail sample (all lines, including cancellations). Target: is_cancel .
+4 / 12
+===== PAGE 5 =====
+Features: absolute Quantity, UnitPrice, Country group (UK / Other), month, weekday, 
+hour, and the product's historical cancel rate (computed on the training split only to 
+avoid leakage). Do not use signed Quantity (negative for cancellations = leakage).
+Model: logistic regression or RandomForest with class_weight="balanced" . Report 
+ROC-AUC on a test split.
+Visuals: bar chart of cancel rate by month and by country group, a "Top 10 risky 
+products" table, and a small form (product from top-100 list, quantity, price, country) 
+showing a Low / Medium / High risk gauge.
+Be honest on the page: "Cancellations are used as a stand-in for returns."
+Save: models/return_risk.joblib , results/return_risk.json .
+5.5 Bought Together (market basket) — Must
+Dataset: Online Retail sample, non-cancelled invoices, top 100 products only.
+Build a basket matrix, run mlxtend  apriori (min_support about 0.02, tune so rules 
+exist) and association rules.
+Show a table with friendly columns: "If they buy", "They also buy", "Often together 
+(%)" (confidence), "Strength" (lift, labelled Weak / Good / Strong). Plus a "Pick a 
+product" dropdown that shows its top 5 partners, and a co-occurrence heatmap of 
+the top 15 products.
+Stretch: network graph (skip if short on time).
+Save results/bought_together.json .
+5.6 Dashboard — Must
+KPI cards with animated count-up: customers, total revenue, buy rate (from sessions), 
+cancel rate. One trend line chart (monthly revenue). Four short cards that link to the 
+modules.
+6. Insights page (all 14 course topics) — Must
+One page, clearly separated, with a short plain-English caption under every chart and a 
+"Learn more" expander for the formula. Each topic shows a calculation, a visual, and a 
+one-line meaning.
+5 / 12
+===== PAGE 6 =====
+Topic What to show
+Median, mode Median and mode of order value; mode of items 
+per order or most common purchase month
+Variance, standard deviation Of customer spend, per customer group (table + 
+bar)
+Quartiles Box plot of customer spend; Q1, Q2, Q3, IQR and 
+outlier count (1.5 x IQR rule)
+Stem and leaf Text-style plot of 40 random order totals 
+(rounded), monospace block
+Probability distribution PMF (bar chart) of invoices per customer
+Binomial Using the buy rate p from sessions: P(exactly k of n 
+visitors buy) and P(at least k), with sliders for n and 
+k
+Poisson Orders per hour (or per day) with a fitted Poisson 
+curve over the observed histogram; P(X = k) 
+calculator
+Uniform Compare hourly order counts against a uniform 
+expectation (chi-square test) and note the result
+Bayes' theorem Interactive card: P(Buy given Returning visitor) 
+and P(Buy given High-value pages) from priors and 
+likelihoods, showing the full calculation
+Linear regression Customer spend predicted from number of orders: 
+scatter + fitted line, slope, intercept, R-squared, 
+plain meaning
+Hypothesis testing Three results shown as cards with verdicts Real 
+Difference / No Difference (details in expander): 
+two-proportion z-test of weekend vs weekday buy 
+rate; two-proportion z-test of returning vs new 
+visitors; Welch t-test of average spend UK vs other 
+countries. State H0, H1, test statistic, p-value, alpha 
+= 0.05
+6 / 12
+===== PAGE 7 =====
+Topic What to show
+Central limit theorem Histogram of raw (skewed) order values, then 
+histograms of 1,000 sample means for n = 5, 30, 100 
+with a slider; show the curve turning bell-shaped
+All numbers are computed in backend/stats_module.py  and served by GET 
+/api/insights .
+7. UI / UX requirements
+Audience: non-technical. No jargon outside the Insights page. Never show p-values, 
+ROC curves, confusion matrices, or the words "RFM", "logistic", "lift" on the main 
+pages.
+Sidebar labels (two words max): Dashboard, Customer Groups, Buy Chance, Lost 
+Carts, Return Risk, Bought Together, Insights.
+Other labels: gauge levels Low / Medium / High; funnel stages Visited, Browsed 
+Products, High Interest, Bought; button Predict; chart of drivers Key Factors.
+Look and feel: modern, clean, calm. Light theme with a dark-mode toggle (stretch). 
+One accent color (deep indigo or teal) plus neutral grays; rounded cards, generous 
+spacing, one good typeface (Inter or similar). It must not look like a generic AI 
+template: no gradient-heavy hero, no emoji icons; use a consistent icon set (lucide-
+react).
+Animations (Framer Motion, subtle): page fade/slide, count-up KPI numbers, chart 
+entrance, gauge sweep. Respect prefers-reduced-motion .
+States: loading skeletons, friendly error message if the API is down, empty states.
+Responsive down to tablet width. Footer shows dataset citations.
+8. Statistics scope
+Only these 14 topics: median, mode, variance, standard deviation, quartiles, stem and leaf, 
+probability distribution, binomial distribution, Poisson distribution, Bayes' theorem, linear 
+regression, hypothesis testing, uniform distribution, central limit theorem.
+7 / 12
+===== PAGE 8 =====
+9. Architecture and stack
+Backend (Python 3.10+): FastAPI, uvicorn, pandas, numpy, scikit-learn, scipy, statsmodels, 
+mlxtend, joblib. Pin versions in requirements.txt  (model files must match the sklearn 
+version).
+Frontend: React with Vite, React Router, Tailwind CSS, Recharts (charts), Framer Motion, 
+lucide-react.
+Key design rule: heavy work happens once in train.py . The API only loads saved 
+.joblib  models and .json  results at startup, so every request is fast.
+Single-process serving: the frontend is built once ( npm run build ) and the FastAPI app 
+serves frontend/dist  as static files (SPA fallback to index.html ). So one process 
+serves both UI and API on one port. The built frontend/dist  folder is committed, so end 
+users never need Node.js.
+Folder structure
+shopsense/ 
+  run.bat                 # one-click launcher (Windows), primary 
+  run.sh                  # same for macOS/Linux 
+  launcher.py             # starts server + opens browser (also the exe entry 
+point) 
+  build_exe.bat           # builds dist_exe/ShopSense.exe with PyInstaller 
+  dev.bat                 # dev mode: backend + Vite with hot reload 
+  requirements.txt 
+  README.md 
+  .gitignore 
+  backend/ 
+    main.py               # FastAPI app, routes, static serving 
+    config.py             # paths (must work inside PyInstaller), constants 
+    data_prep.py 
+    train.py              # trains models, writes models/ and results/ 
+    stats_module.py       # all 14 statistics computations 
+    scripts/download_data.py 
+    data/raw/  data/clean/ 
+    models/               # buy_chance.joblib, return_risk.joblib 
+    results/              # *.json for the frontend 
+    notebooks/            # 01_customer_groups.ipynb ... 06_insights.ipynb 
+8 / 12
+===== PAGE 9 =====
+  frontend/ 
+    package.json, vite.config.js, tailwind config, index.html 
+    src/ (main.jsx, App.jsx, api.js, pages/, components/, styles/) 
+    dist/                 # prebuilt, committed
+API (all JSON, prefix /api )
+Route Purpose
+GET /api/health status check
+GET /api/dashboard KPIs and monthly revenue
+GET /api/customer-groups group summary, scatter sample (max 800 
+points), table
+GET /api/customer-groups/{customer_id} one customer's group
+GET /api/buy-chance/info form defaults, key factors, model metrics
+POST /api/buy-chance/predict returns probability and level
+GET /api/lost-carts funnel and breakdowns
+GET /api/return-risk/info rates, risky products, product list
+POST /api/return-risk/predict returns probability and level
+GET /api/bought-together rules and heatmap data
+GET /api/bought-together/{product} top 5 partners
+GET /api/insights all 14 topics' results
+POST /api/insights/binomial , /poisson , 
+/bayes
+interactive calculators
+Enable CORS for http://localhost:5173  (dev only).
+Saved files
+.ipynb  notebooks: show the working and explanations for the report. Not loaded by 
+the app.
+.joblib : trained models loaded by the API.
+.json : precomputed results for charts.
+9 / 12
+===== PAGE 10 =====
+train.py  regenerates all .joblib  and .json  in one command and must be 
+runnable end to end.
+10. One-click run (Must)
+10.1 run.bat  (primary, works for anyone with Python)
+1. Change to the script folder.
+2. If .venv  does not exist: create it and pip install -r requirements.txt  (show 
+progress text).
+3. If backend/models/*.joblib  or backend/results/*.json  are missing: run python 
+backend/scripts/download_data.py  and python backend/train.py .
+4. Run python launcher.py .
+5. Keep the window open on errors ( pause ) and print clear messages.
+10.2 launcher.py
+Finds a free port starting at 8000, starts uvicorn in-process (not a subprocess), waits 
+until /api/health  responds, then opens http://127.0.0.1:<port>  in the default 
+browser.
+Uses a resource_path()  helper that checks sys._MEIPASS  so paths work both 
+normally and inside a PyInstaller exe.
+Prints "ShopSense is running. Close this window to stop."
+10.3 build_exe.bat  (secondary, a true single exe)
+Installs PyInstaller, then builds ShopSense.exe  from launcher.py  with --onefile  
+and --add-data  for frontend/dist , backend/models , and backend/results , plus 
+--collect-submodules sklearn  and the hidden imports FastAPI/uvicorn need 
+( uvicorn.logging , uvicorn.loops.auto , uvicorn.protocols.http.auto , 
+uvicorn.lifespan.on ).
+Output to dist_exe/ . The exe needs no Python installed.
+Document in the README: the exe is large (often 200-400 MB), and the first launch 
+can take 15-30 seconds while it unpacks; if --onefile  is flaky, use --onedir  and ship 
+the folder as a zip.
+Models and results must be generated before building the exe.
+10 / 12
+===== PAGE 11 =====
+10.3 dev.bat
+Runs backend ( uvicorn --reload ) and npm run dev  in two windows.
+11. Build order (about 2 hours)
+Time Task
+0:00-0:10 Project skeleton, requirements.txt , download 
+and clean data
+0:10-0:30 train.py : RFM groups, Buy Chance model, 
+Return Risk model, funnel, basket rules, all results 
+JSON
+0:30-0:45 stats_module.py  (14 topics) and the FastAPI 
+routes
+0:45-1:25 React app: layout, Dashboard, Customer Groups, 
+Buy Chance, Lost Carts, Return Risk, Bought 
+Together
+1:25-1:45 Insights page
+1:45-2:00 Launcher files, build the frontend into dist , 
+notebooks (can be light), README, test run.bat
+If behind schedule, cut in this order: dark mode, network graph, heatmaps, then 
+notebooks (keep minimal).
+12. Acceptance criteria
+1. Double-clicking run.bat  on a clean Windows machine with Python installed opens 
+the app in the browser with no manual steps (after the first-time setup).
+2. All seven sidebar pages load with real numbers from the datasets.
+3. Buy Chance and Return Risk forms return a gauge value in under 1 second.
+4. The Insights page shows all 14 topics, each with a calculation, visual, and plain caption.
+5. No technical jargon on the six main pages.
+6. python backend/train.py  regenerates all models and results without errors.
+7. Total raw plus clean data is under about 30 MB.
+11 / 12
+===== PAGE 12 =====
+8. README explains setup, one-click run, exe build, dataset sources, and limitations.
+13. Known limitations (state them in the README and in-app 
+notes)
+Online Retail covers a single UK retailer from 2010-2011, and many customers are 
+wholesalers.
+Online Shoppers is session-level data from one site, one session per user.
+No true cart events exist, so Lost Carts is a session funnel.
+Cancellations stand in for returns.
+14. Deliverables
+Source code in the structure above, trained models and results, prebuilt frontend/dist , 
+run.bat , run.sh , dev.bat , build_exe.bat , notebooks, requirements.txt , 
+README.md , .gitignore  (excluding .venv , node_modules , data/raw , dist_exe ).
+12 / 12

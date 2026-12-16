@@ -1,0 +1,29 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Raw downloads (re-created by backend/scripts/download_data.py)
+backend/data/raw/
+
+# Temporary build files
+build_tmp/
+dist_exe/
+
+# Node
+node_modules/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local scratch files
+_*.txt
+_*.py
+_*.json
+_*.bin
+*.part

@@ -1,0 +1,63 @@
+{
+  "model_name": "rf",
+  "metrics": {
+    "roc_auc": 0.922,
+    "accuracy": 0.856
+  },
+  "factors": [
+    {
+      "name": "High-value pages",
+      "key": "PageValues",
+      "weight": 56.8
+    },
+    {
+      "name": "Pages where they left",
+      "key": "ExitRates",
+      "weight": 10.7
+    },
+    {
+      "name": "Minutes browsing",
+      "key": "ProductRelated_Duration",
+      "weight": 8.6
+    },
+    {
+      "name": "Month",
+      "key": "Month",
+      "weight": 8.2
+    },
+    {
+      "name": "Products viewed",
+      "key": "ProductRelated",
+      "weight": 6.7
+    }
+  ],
+  "defaults": {
+    "products_viewed": 18,
+    "minutes_browsing": 10.0,
+    "bounce_rate": 0.0031124675,
+    "exit_rate": 0.0251564025,
+    "special_day": 0.0,
+    "page_value_yes": 16.655610715,
+    "months": [
+      "Aug",
+      "Dec",
+      "Feb",
+      "Jul",
+      "June",
+      "Mar",
+      "May",
+      "Nov",
+      "Oct",
+      "Sep"
+    ],
+    "visitor_types": [
+      "New_Visitor",
+      "Other",
+      "Returning_Visitor"
+    ],
+    "max_products": 705,
+    "max_minutes": 1066.2
+  },
+  "base_rate": 0.1547,
+  "rows": 12330
+}

@@ -1,0 +1,117 @@
+{
+  "headline": "Most shoppers leave at the 'High Interest' step",
+  "total_sessions": 12330,
+  "stages": [
+    {
+      "stage": "Visited",
+      "count": 12330,
+      "share_of_all": 100.0,
+      "lost_from_previous": 0,
+      "lost_share": 0.0
+    },
+    {
+      "stage": "Browsed Products",
+      "count": 12292,
+      "share_of_all": 99.7,
+      "lost_from_previous": 38,
+      "lost_share": 0.3
+    },
+    {
+      "stage": "High Interest",
+      "count": 2730,
+      "share_of_all": 22.1,
+      "lost_from_previous": 9562,
+      "lost_share": 77.8
+    },
+    {
+      "stage": "Bought",
+      "count": 1538,
+      "share_of_all": 12.5,
+      "lost_from_previous": 1192,
+      "lost_share": 43.7
+    }
+  ],
+  "by_month": [
+    {
+      "label": "May",
+      "sessions": 3364,
+      "bought": 365,
+      "lost_share": 89.1
+    },
+    {
+      "label": "Nov",
+      "sessions": 2998,
+      "bought": 760,
+      "lost_share": 74.6
+    },
+    {
+      "label": "Mar",
+      "sessions": 1907,
+      "bought": 192,
+      "lost_share": 89.9
+    },
+    {
+      "label": "Dec",
+      "sessions": 1727,
+      "bought": 216,
+      "lost_share": 87.5
+    },
+    {
+      "label": "Oct",
+      "sessions": 549,
+      "bought": 115,
+      "lost_share": 79.1
+    },
+    {
+      "label": "Sep",
+      "sessions": 448,
+      "bought": 86,
+      "lost_share": 80.8
+    },
+    {
+      "label": "Aug",
+      "sessions": 433,
+      "bought": 76,
+      "lost_share": 82.4
+    },
+    {
+      "label": "Jul",
+      "sessions": 432,
+      "bought": 66,
+      "lost_share": 84.7
+    },
+    {
+      "label": "June",
+      "sessions": 288,
+      "bought": 29,
+      "lost_share": 89.9
+    },
+    {
+      "label": "Feb",
+      "sessions": 184,
+      "bought": 3,
+      "lost_share": 98.4
+    }
+  ],
+  "by_visitor": [
+    {
+      "label": "Returning",
+      "sessions": 10551,
+      "bought": 1470,
+      "lost_share": 86.1
+    },
+    {
+      "label": "New",
+      "sessions": 1694,
+      "bought": 422,
+      "lost_share": 75.1
+    },
+    {
+      "label": "Other",
+      "sessions": 85,
+      "bought": 16,
+      "lost_share": 81.2
+    }
+  ],
+  "note": "Based on website visit data, not actual cart clicks."
+}

@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: Inter, 'Segoe UI', system-ui, sans-serif;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-800;
+  }
+}
+
+@layer components {
+  /* Shared look for every text input and dropdown on the forms */
+  .input {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 outline-none transition focus:border-accent-500 focus:ring-2 focus:ring-accent-100;
+  }
+}
+
+/* Loading skeleton shimmer */
+.skeleton {
+  @apply animate-pulse rounded-lg bg-slate-200/70;
+}
+
+/* Scrollbar that stays quiet on a calm, light page */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-slate-300;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Respect users who ask for less motion (BRD section 7) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,2983 @@
+{
+  "generated_from": {
+    "orders": 4504,
+    "customers": 993,
+    "sessions": 12330,
+    "days_open": 305
+  },
+  "buy_rate": 0.1547,
+  "topics": [
+    {
+      "id": "median",
+      "title": "Median",
+      "calculation": {
+        "median_order_value": 300.4,
+        "mean_order_value": 555.26,
+        "orders": 4504
+      },
+      "chart": {
+        "type": "bar",
+        "data": [
+          {
+            "label": "0-50",
+            "value": 246
+          },
+          {
+            "label": "50-100",
+            "value": 254
+          },
+          {
+            "label": "100-250",
+            "value": 1459
+          },
+          {
+            "label": "250-500",
+            "value": 1430
+          },
+          {
+            "label": "500-1000",
+            "value": 702
+          },
+          {
+            "label": "1000+",
+            "value": 413
+          }
+        ],
+        "x": "label",
+        "y": "value",
+        "note": "Number of orders in each value band"
+      },
+      "meaning": "Half of all orders are worth more than 300 and half are worth less. The average (555) is pulled higher by a few very large orders, so the median is the fairer typical order.",
+      "formula": "Median = the middle value once all orders are sorted from smallest to largest."
+    },
+    {
+      "id": "mode",
+      "title": "Mode",
+      "calculation": {
+        "mode_order_value": 15.0,
+        "mode_items_per_order": 1,
+        "most_common_month": "November",
+        "orders": 4504
+      },
+      "chart": {
+        "type": "bar",
+        "data": [
+          {
+            "label": "112",
+            "value": 24
+          },
+          {
+            "label": "301",
+            "value": 24
+          },
+          {
+            "label": "302",
+            "value": 23
+          },
+          {
+            "label": "306",
+            "value": 21
+          },
+          {
+            "label": "308",
+            "value": 20
+          },
+          {
+            "label": "111",
+            "value": 20
+          },
+          {
+            "label": "303",
+            "value": 20
+          },
+          {
+            "label": "15",
+            "value": 19
+          }
+        ],
+        "x": "label",
+        "y": "value",
+        "note": "The eight most common order values"
+      },
+      "meaning": "The most common order value is 15, most orders hold 1 item, and the busiest month is November.",
+      "formula": "Mode = the value that appears most often in the data."
+    },
+    {
+      "id": "variance",
+      "title": "Variance",
+      "calculation": {
+        "variance": 198546733.5,
+        "std_dev": 14090.7,
+        "customers": 993
+      },
+      "chart": {
+        "type": "bar",
+        "data": [
+          {
+            "group": "Champions",
+            "customers": 147,
+            "variance": 1238765491.4,
+            "std_dev": 35196.1,
+            "average": 11728.2
+          },
+          {
+            "group": "Big Spenders",
+            "customers": 67,
+            "variance": 7889034.2,
+            "std_dev": 2808.7,
+            "average": 3286.9
+          },
+          {
+            "group": "Loyal",
+            "customers": 194,
+            "variance": 1713647.2,
+            "std_dev": 1309.1,
+            "average": 1382.1
+          },
+          {
+            "group": "At Risk",
+            "customers": 102,
+            "variance": 184703.3,
+            "std_dev": 429.8,
+            "average": 865.5
+          },
+          {
+            "group": "Lost",
+            "customers": 417,
+            "variance": 112946.1,
+            "std_dev": 336.1,
+            "average": 421.5
+          },
+          {
+            "group": "New",
+            "customers": 66,
+            "variance": 94374.1,
+            "std_dev": 307.2,
+            "average": 370.0
+          }
+        ],
+        "x": "group",
+        "y": "variance"
+      },
+      "meaning": "Spending is very uneven, with a variance of 198,546,733. The 'Champions' group varies the most.",
+      "formula": "Variance = the average of (each value minus the mean, squared)."
+    },
+    {
+      "id": "std_dev",
+      "title": "Standard Deviation",
+      "calculation": {
+        "std_dev": 14090.7,
+        "variance": 198546733.5,
+        "customers": 993
+      },
+      "chart": {
+        "type": "bar",
+        "data": [
+          {
+            "group": "Champions",
+            "customers": 147,
+            "variance": 1238765491.4,
+            "std_dev": 35196.1,
+            "average": 11728.2
+          },
+          {
+            "group": "Big Spenders",
+            "customers": 67,
+            "variance": 7889034.2,
+            "std_dev": 2808.7,
+            "average": 3286.9
+          },
+          {
+            "group": "Loyal",
+            "customers": 194,
+            "variance": 1713647.2,
+            "std_dev": 1309.1,
+            "average": 1382.1
+          },
+          {
+            "group": "At Risk",
+            "customers": 102,
+            "variance": 184703.3,
+            "std_dev": 429.8,
+            "average": 865.5
+          },
+          {
+            "group": "Lost",
+            "customers": 417,
+            "variance": 112946.1,
+            "std_dev": 336.1,
+            "average": 421.5
+          },
+          {
+            "group": "New",
+            "customers": 66,
+            "variance": 94374.1,
+            "std_dev": 307.2,
+            "average": 370.0
+          }
+        ],
+        "x": "group",
+        "y": "std_dev"
+      },
+      "meaning": "A typical customer spends about 14,091 away from the average. The 'Champions' group is the least predictable.",
+      "formula": "Standard deviation = the square root of the variance, which puts the spread back into the original units."
+    },
+    {
+      "id": "quartiles",
+      "title": "Quartiles",
+      "calculation": {
+        "q1": 311.16,
+        "q2": 688.86,
+        "q3": 1790.42,
+        "iqr": 1479.26,
+        "lower_fence": -1907.73,
+        "upper_fence": 4009.31,
+        "outliers": 99,
+        "customers": 993
+      },
+      "chart": {
+        "type": "box",
+        "data": {
+          "min": 6.2,
+          "q1": 311.16,
+          "median": 688.86,
+          "q3": 1790.42,
+          "max": 4007.54,
+          "outliers": 99
+        }
+      },
+      "meaning": "The middle half of customers spend between 311 and 1,790. 99 customers spend so far from the rest that they stand out as unusually big spenders.",
+      "formula": "Quartiles split the sorted values into four equal parts. IQR = Q3 - Q1. A value is an outlier when it is more than 1.5 x IQR below Q1 or above Q3."
+    },
+    {
+      "id": "stem_leaf",
+      "title": "Stem and Leaf",
+      "calculation": {
+        "values": [
+          38,
+          44,
+          60,
+          85,
+          92,
+          96,
+          111,
+          116,
+          117,
+          118,
+          127,
+          129,
+          138,
+          144,
+          150,
+          160,
+          190,
+          201,
+          221,
+          225,
+          236,
+          263,
+          269,
+          309,
+          311,
+          345,
+          352,
+          373,
+          388,
+          446,
+          449,
+          458,
+          484,
+          517,
+          800,
+          850,
+          1236,
+          1643,
+          1856,
+          1996
+        ],
+        "count": 40,
+        "smallest": 38,
+        "largest": 1996
+      },
+      "chart": {
+        "type": "stem",
+        "data": [
+          {
+            "stem": 3,
+            "leaves": "8",
+            "count": 1
+          },
+          {
+            "stem": 4,
+            "leaves": "4",
+            "count": 1
+          },
+          {
+            "stem": 6,
+            "leaves": "0",
+            "count": 1
+          },
+          {
+            "stem": 8,
+            "leaves": "5",
+            "count": 1
+          },
+          {
+            "stem": 9,
+            "leaves": "2 6",
+            "count": 2
+          },
+          {
+            "stem": 11,
+            "leaves": "1 6 7 8",
+            "count": 4
+          },
+          {
+            "stem": 12,
+            "leaves": "7 9",
+            "count": 2
+          },
+          {
+            "stem": 13,
+            "leaves": "8",
+            "count": 1
+          },
+          {
+            "stem": 14,
+            "leaves": "4",
+            "count": 1
+          },
+          {
+            "stem": 15,
+            "leaves": "0",
+            "count": 1
+          },
+          {
+            "stem": 16,
+            "leaves": "0",
+            "count": 1
+          },
+          {
+            "stem": 19,
+            "leaves": "0",
+            "count": 1
+          },
+          {
+            "stem": 20,
+            "leaves": "1",
+            "count": 1
+          },
+          {
+            "stem": 22,
+            "leaves": "1 5",
+            "count": 2
+          },
+          {
+            "stem": 23,
+            "leaves": "6",
+            "count": 1
+          },
+          {
+            "stem": 26,
+            "leaves": "3 9",
+            "count": 2
+          },
+          {
+            "stem": 30,
+            "leaves": "9",
+            "count": 1
+          },
+          {
+            "stem": 31,
+            "leaves": "1",
+            "count": 1
+          },
+          {
+            "stem": 34,
+            "leaves": "5",
+            "count": 1
+          },
+          {
+            "stem": 35,
+            "leaves": "2",
+            "count": 1
+          },
+          {
+            "stem": 37,
+            "leaves": "3",
+            "count": 1
+          },
+          {
+            "stem": 38,
+            "leaves": "8",
+            "count": 1
+          },
+          {
+            "stem": 44,
+            "leaves": "6 9",
+            "count": 2
+          },
+          {
+            "stem": 45,
+            "leaves": "8",
+            "count": 1
+          },
+          {
+            "stem": 48,
+            "leaves": "4",
+            "count": 1
+          },
+          {
+            "stem": 51,
+            "leaves": "7",
+            "count": 1
+          },
+          {
+            "stem": 80,
+            "leaves": "0",
+            "count": 1
+          },
+          {
+            "stem": 85,
+            "leaves": "0",
+            "count": 1
+          },
+          {
+            "stem": 123,
+            "leaves": "6",
+            "count": 1
+          },
+          {
+            "stem": 164,
+            "leaves": "3",
+            "count": 1
+          },
+          {
+            "stem": 185,
+            "leaves": "6",
+            "count": 1
+          },
+          {
+            "stem": 199,
+            "leaves": "6",
+            "count": 1
+          }
+        ]
+      },
+      "meaning": "Each row keeps the tens as the stem and the units as the leaves, so you can still read every original order value while seeing the shape of the data.",
+      "formula": "Split each number into a stem (every digit except the last) and a leaf (the last digit), then sort the leaves on each stem."
+    },
+    {
+      "id": "probability_distribution",
+      "title": "Probability Distribution",
+      "calculation": {
+        "customers": 993,
+        "most_common_invoices": 1,
+        "average_invoices": 4.54,
+        "max_invoices": 124
+      },
+      "chart": {
+        "type": "bar",
+        "data": [
+          {
+            "invoices": 1,
+            "customers": 330,
+            "probability": 0.3323
+          },
+          {
+            "invoices": 2,
+            "customers": 182,
+            "probability": 0.1833
+          },
+          {
+            "invoices": 3,
+            "customers": 109,
+            "probability": 0.1098
+          },
+          {
+            "invoices": 4,
+            "customers": 94,
+            "probability": 0.0947
+          },
+          {
+            "invoices": 5,
+            "customers": 69,
+            "probability": 0.0695
+          },
+          {
+            "invoices": 6,
+            "customers": 46,
+            "probability": 0.0463
+          },
+          {
+            "invoices": 7,
+            "customers": 45,
+            "probability": 0.0453
+          },
+          {
+            "invoices": 8,
+            "customers": 17,
+            "probability": 0.0171
+          },
+          {
+            "invoices": 9,
+            "customers": 16,
+            "probability": 0.0161
+          },
+          {
+            "invoices": 10,
+            "customers": 11,
+            "probability": 0.0111
+          },
+          {
+            "invoices": 11,
+            "customers": 10,
+            "probability": 0.0101
+          },
+          {
+            "invoices": 12,
+            "customers": 9,
+            "probability": 0.0091
+          },
+          {
+            "invoices": 13,
+            "customers": 9,
+            "probability": 0.0091
+          },
+          {
+            "invoices": 14,
+            "customers": 3,
+            "probability": 0.003
+          },
+          {
+            "invoices": 15,
+            "customers": 2,
+            "probability": 0.002
+          },
+          {
+            "invoices": 16,
+            "customers": 3,
+            "probability": 0.003
+          },
+          {
+            "invoices": 17,
+            "customers": 4,
+            "probability": 0.004
+          },
+          {
+            "invoices": 18,
+            "customers": 4,
+            "probability": 0.004
+          },
+          {
+            "invoices": 19,
+            "customers": 3,
+            "probability": 0.003
+          },
+          {
+            "invoices": "20+",
+            "customers": 27,
+            "probability": 0.027
+          }
+        ],
+        "x": "invoices",
+        "y": "probability",
+        "note": "Chance that a random customer placed this many orders"
+      },
+      "meaning": "Pick a customer at random: the most likely outcome is 1 order(s). Very few customers order many times, which is why the bars fall away so quickly.",
+      "formula": "P(X = k) = number of customers with k invoices / total customers. All the bars together add up to 1."
+    },
+    {
+      "id": "binomial",
+      "title": "Binomial Distribution",
+      "calculation": {
+        "buy_rate": 0.1547,
+        "sessions": 12330,
+        "default_n": 20,
+        "default_k": 3
+      },
+      "chart": {
+        "type": "interactive",
+        "data": []
+      },
+      "meaning": "Each visitor has a 15.5% chance of buying. This calculator shows how likely it is that a certain number of the next visitors buy, assuming each one decides independently.",
+      "formula": "P(X = k) = C(n, k) x p^k x (1 - p)^(n - k), where p is the buy rate and C(n, k) counts the ways to choose k buyers out of n visitors."
+    },
+    {
+      "id": "poisson",
+      "title": "Poisson Distribution",
+      "calculation": {
+        "lambda": 1.055,
+        "hours": 4270,
+        "variance": 2.162,
+        "default_k": 1
+      },
+      "chart": {
+        "type": "poisson",
+        "data": [
+          {
+            "k": 0,
+            "observed": 2228,
+            "expected": 1487.08
+          },
+          {
+            "k": 1,
+            "observed": 816,
+            "expected": 1568.57
+          },
+          {
+            "k": 2,
+            "observed": 585,
+            "expected": 827.27
+          },
+          {
+            "k": 3,
+            "observed": 318,
+            "expected": 290.87
+          },
+          {
+            "k": 4,
+            "observed": 163,
+            "expected": 76.7
+          },
+          {
+            "k": 5,
+            "observed": 89,
+            "expected": 16.18
+          },
+          {
+            "k": 6,
+            "observed": 45,
+            "expected": 2.84
+          },
+          {
+            "k": 7,
+            "observed": 16,
+            "expected": 0.43
+          },
+          {
+            "k": 8,
+            "observed": 6,
+            "expected": 0.06
+          },
+          {
+            "k": 9,
+            "observed": 3,
+            "expected": 0.01
+          },
+          {
+            "k": 10,
+            "observed": 1,
+            "expected": 0.0
+          }
+        ],
+        "x": "k",
+        "y": "observed",
+        "note": "Orders placed in each hour of the day (observed vs fitted)"
+      },
+      "meaning": "The shop receives about 1.1 orders per hour. The smooth curve shows what a steady, random arrival rate would produce, and the bars show what actually happened.",
+      "formula": "P(X = k) = (e^-lambda x lambda^k) / k!, where lambda is the average number of orders per hour."
+    },
+    {
+      "id": "uniform",
+      "title": "Uniform Distribution",
+      "calculation": {
+        "hours": 24,
+        "orders": 4504,
+        "expected_per_hour": 187.67,
+        "chi_square": 8208.401,
+        "p_value": 0.0,
+        "alpha": 0.05,
+        "is_uniform": false
+      },
+      "chart": {
+        "type": "bar",
+        "data": [
+          {
+            "hour": 0,
+            "observed": 0,
+            "expected": 187.67
+          },
+          {
+            "hour": 1,
+            "observed": 0,
+            "expected": 187.67
+          },
+          {
+            "hour": 2,
+            "observed": 0,
+            "expected": 187.67
+          },
+          {
+            "hour": 3,
+            "observed": 0,
+            "expected": 187.67
+          },
+          {
+            "hour": 4,
+            "observed": 0,
+            "expected": 187.67
+          },
+          {
+            "hour": 5,
+            "observed": 0,
+            "expected": 187.67
+          },
+          {
+            "hour": 6,
+            "observed": 0,
+            "expected": 187.67
+          },
+          {
+            "hour": 7,
+            "observed": 7,
+            "expected": 187.67
+          },
+          {
+            "hour": 8,
+            "observed": 123,
+            "expected": 187.67
+          },
+          {
+            "hour": 9,
+            "observed": 344,
+            "expected": 187.67
+          },
+          {
+            "hour": 10,
+            "observed": 526,
+            "expected": 187.67
+          },
+          {
+            "hour": 11,
+            "observed": 592,
+            "expected": 187.67
+          },
+          {
+            "hour": 12,
+            "observed": 797,
+            "expected": 187.67
+          },
+          {
+            "hour": 13,
+            "observed": 643,
+            "expected": 187.67
+          },
+          {
+            "hour": 14,
+            "observed": 523,
+            "expected": 187.67
+          },
+          {
+            "hour": 15,
+            "observed": 460,
+            "expected": 187.67
+          },
+          {
+            "hour": 16,
+            "observed": 267,
+            "expected": 187.67
+          },
+          {
+            "hour": 17,
+            "observed": 126,
+            "expected": 187.67
+          },
+          {
+            "hour": 18,
+            "observed": 46,
+            "expected": 187.67
+          },
+          {
+            "hour": 19,
+            "observed": 44,
+            "expected": 187.67
+          },
+          {
+            "hour": 20,
+            "observed": 6,
+            "expected": 187.67
+          },
+          {
+            "hour": 21,
+            "observed": 0,
+            "expected": 187.67
+          },
+          {
+            "hour": 22,
+            "observed": 0,
+            "expected": 187.67
+          },
+          {
+            "hour": 23,
+            "observed": 0,
+            "expected": 187.67
+          }
+        ],
+        "x": "hour",
+        "y": "observed",
+        "note": "Orders per hour of the day, against an even expectation"
+      },
+      "meaning": "Orders are not spread evenly: the 12:00 hour is much busier than the rest, so staffing should follow the peaks.",
+      "formula": "Chi-square = sum of (observed - expected)^2 / expected. A small p-value means the hours are too different to be an even spread."
+    },
+    {
+      "id": "bayes",
+      "title": "Bayes' Theorem",
+      "calculation": {
+        "p_buy": 0.1547,
+        "p_returning": 0.8557,
+        "page_value_threshold": 0.0,
+        "returning_visitor": {
+          "prior": 0.1547,
+          "likelihood": 0.1393,
+          "false_rate": 0.2462,
+          "evidence": 0.2297,
+          "posterior": 0.0939
+        },
+        "high_value_pages": {
+          "prior": 0.1547,
+          "likelihood": 0.5634,
+          "false_rate": 0.0385,
+          "evidence": 0.1198,
+          "posterior": 0.728
+        }
+      },
+      "chart": {
+        "type": "bayes",
+        "data": [
+          {
+            "label": "Returning visitor",
+            "before": 15.5,
+            "after": 9.4
+          },
+          {
+            "label": "High-value pages",
+            "before": 15.5,
+            "after": 72.8
+          }
+        ]
+      },
+      "meaning": "Before knowing anything, 15.5% of visitors buy. Seeing a returning visitor lowers that to 9.4%, and seeing high-value pages raises that to 72.8%.",
+      "formula": "P(A | B) = P(B | A) x P(A) / P(B). The new evidence updates the starting chance into a better-informed chance."
+    },
+    {
+      "id": "linear_regression",
+      "title": "Linear Regression",
+      "calculation": {
+        "slope": 931.85,
+        "intercept": -1708.15,
+        "r_squared": 0.3077,
+        "correlation": 0.5547,
+        "customers": 993
+      },
+      "chart": {
+        "type": "scatter",
+        "data": [
+          {
+            "orders": 2,
+            "spend": 1628.12
+          },
+          {
+            "orders": 1,
+            "spend": 1635.66
+          },
+          {
+            "orders": 1,
+            "spend": 777.2
+          },
+          {
+            "orders": 1,
+            "spend": 509.01
+          },
+          {
+            "orders": 1,
+            "spend": 172.06
+          },
+          {
+            "orders": 2,
+            "spend": 430.57
+          },
+          {
+            "orders": 2,
+            "spend": 947.4
+          },
+          {
+            "orders": 7,
+            "spend": 6572.11
+          },
+          {
+            "orders": 6,
+            "spend": 13219.74
+          },
+          {
+            "orders": 2,
+            "spend": 263.21
+          },
+          {
+            "orders": 3,
+            "spend": 403.7
+          },
+          {
+            "orders": 1,
+            "spend": 176.5
+          },
+          {
+            "orders": 2,
+            "spend": 1312.06
+          },
+          {
+            "orders": 3,
+            "spend": 12601.83
+          },
+          {
+            "orders": 1,
+            "spend": 964.83
+          },
+          {
+            "orders": 1,
+            "spend": 168.0
+          },
+          {
+            "orders": 1,
+            "spend": 269.96
+          },
+          {
+            "orders": 1,
+            "spend": 197.71
+          },
+          {
+            "orders": 2,
+            "spend": 9864.26
+          },
+          {
+            "orders": 4,
+            "spend": 3811.22
+          },
+          {
+            "orders": 1,
+            "spend": 355.53
+          },
+          {
+            "orders": 7,
+            "spend": 4478.53
+          },
+          {
+            "orders": 5,
+            "spend": 4051.17
+          },
+          {
+            "orders": 1,
+            "spend": 686.05
+          },
+          {
+            "orders": 5,
+            "spend": 2996.05
+          },
+          {
+            "orders": 15,
+            "spend": 8476.57
+          },
+          {
+            "orders": 6,
+            "spend": 1035.8
+          },
+          {
+            "orders": 3,
+            "spend": 957.59
+          },
+          {
+            "orders": 13,
+            "spend": 4396.13
+          },
+          {
+            "orders": 3,
+            "spend": 3010.74
+          },
+          {
+            "orders": 1,
+            "spend": 112.08
+          },
+          {
+            "orders": 1,
+            "spend": 1693.88
+          },
+          {
+            "orders": 1,
+            "spend": 91.85
+          },
+          {
+            "orders": 1,
+            "spend": 192.6
+          },
+          {
+            "orders": 2,
+            "spend": 383.03
+          },
+          {
+            "orders": 2,
+            "spend": 683.13
+          },
+          {
+            "orders": 25,
+            "spend": 4022.35
+          },
+          {
+            "orders": 6,
+            "spend": 2179.93
+          },
+          {
+            "orders": 2,
+            "spend": 1463.04
+          },
+          {
+            "orders": 2,
+            "spend": 1378.4
+          },
+          {
+            "orders": 1,
+            "spend": 380.47
+          },
+          {
+            "orders": 2,
+            "spend": 216.5
+          },
+          {
+            "orders": 5,
+            "spend": 2919.81
+          },
+          {
+            "orders": 5,
+            "spend": 2062.7
+          },
+          {
+            "orders": 15,
+            "spend": 42055.96
+          },
+          {
+            "orders": 1,
+            "spend": 329.85
+          },
+          {
+            "orders": 1,
+            "spend": 160.18
+          },
+          {
+            "orders": 1,
+            "spend": 120.95
+          },
+          {
+            "orders": 5,
+            "spend": 3346.28
+          },
+          {
+            "orders": 9,
+            "spend": 2616.38
+          },
+          {
+            "orders": 5,
+            "spend": 975.36
+          },
+          {
+            "orders": 6,
+            "spend": 6912.0
+          },
+          {
+            "orders": 2,
+            "spend": 921.88
+          },
+          {
+            "orders": 1,
+            "spend": 560.47
+          },
+          {
+            "orders": 17,
+            "spend": 5836.86
+          },
+          {
+            "orders": 3,
+            "spend": 1214.41
+          },
+          {
+            "orders": 2,
+            "spend": 470.8
+          },
+          {
+            "orders": 2,
+            "spend": 344.0
+          },
+          {
+            "orders": 1,
+            "spend": 177.15
+          },
+          {
+            "orders": 5,
+            "spend": 1197.81
+          },
+          {
+            "orders": 1,
+            "spend": 77.3
+          },
+          {
+            "orders": 8,
+            "spend": 3650.41
+          },
+          {
+            "orders": 4,
+            "spend": 618.52
+          },
+          {
+            "orders": 3,
+            "spend": 2817.03
+          },
+          {
+            "orders": 2,
+            "spend": 911.94
+          },
+          {
+            "orders": 1,
+            "spend": 117.88
+          },
+          {
+            "orders": 6,
+            "spend": 3401.24
+          },
+          {
+            "orders": 7,
+            "spend": 6463.84
+          },
+          {
+            "orders": 2,
+            "spend": 744.85
+          },
+          {
+            "orders": 1,
+            "spend": 600.07
+          },
+          {
+            "orders": 3,
+            "spend": 698.58
+          },
+          {
+            "orders": 1,
+            "spend": 15.0
+          },
+          {
+            "orders": 1,
+            "spend": 341.36
+          },
+          {
+            "orders": 1,
+            "spend": 308.28
+          },
+          {
+            "orders": 1,
+            "spend": 754.87
+          },
+          {
+            "orders": 1,
+            "spend": 778.65
+          },
+          {
+            "orders": 6,
+            "spend": 3539.37
+          },
+          {
+            "orders": 1,
+            "spend": 307.9
+          },
+          {
+            "orders": 5,
+            "spend": 1804.56
+          },
+          {
+            "orders": 3,
+            "spend": 1122.41
+          },
+          {
+            "orders": 1,
+            "spend": 205.1
+          },
+          {
+            "orders": 1,
+            "spend": 192.85
+          },
+          {
+            "orders": 1,
+            "spend": 118.0
+          },
+          {
+            "orders": 4,
+            "spend": 247.96
+          },
+          {
+            "orders": 5,
+            "spend": 2037.08
+          },
+          {
+            "orders": 21,
+            "spend": 5153.67
+          },
+          {
+            "orders": 1,
+            "spend": 164.34
+          },
+          {
+            "orders": 7,
+            "spend": 2031.78
+          },
+          {
+            "orders": 4,
+            "spend": 2624.26
+          },
+          {
+            "orders": 3,
+            "spend": 1095.08
+          },
+          {
+            "orders": 2,
+            "spend": 382.14
+          },
+          {
+            "orders": 1,
+            "spend": 330.79
+          },
+          {
+            "orders": 2,
+            "spend": 252.06
+          },
+          {
+            "orders": 2,
+            "spend": 360.01
+          },
+          {
+            "orders": 1,
+            "spend": 230.4
+          },
+          {
+            "orders": 1,
+            "spend": 256.38
+          },
+          {
+            "orders": 1,
+            "spend": 209.49
+          },
+          {
+            "orders": 1,
+            "spend": 361.62
+          },
+          {
+            "orders": 1,
+            "spend": 540.45
+          },
+          {
+            "orders": 20,
+            "spend": 17159.52
+          },
+          {
+            "orders": 1,
+            "spend": 243.56
+          },
+          {
+            "orders": 2,
+            "spend": 605.63
+          },
+          {
+            "orders": 1,
+            "spend": 821.1
+          },
+          {
+            "orders": 4,
+            "spend": 2593.07
+          },
+          {
+            "orders": 1,
+            "spend": 155.93
+          },
+          {
+            "orders": 2,
+            "spend": 439.92
+          },
+          {
+            "orders": 1,
+            "spend": 869.87
+          },
+          {
+            "orders": 1,
+            "spend": 635.66
+          },
+          {
+            "orders": 3,
+            "spend": 962.19
+          },
+          {
+            "orders": 1,
+            "spend": 917.34
+          },
+          {
+            "orders": 1,
+            "spend": 104.82
+          },
+          {
+            "orders": 1,
+            "spend": 45.6
+          },
+          {
+            "orders": 18,
+            "spend": 4448.54
+          },
+          {
+            "orders": 11,
+            "spend": 3104.17
+          },
+          {
+            "orders": 2,
+            "spend": 597.91
+          },
+          {
+            "orders": 4,
+            "spend": 1840.42
+          },
+          {
+            "orders": 3,
+            "spend": 709.71
+          },
+          {
+            "orders": 5,
+            "spend": 1123.86
+          },
+          {
+            "orders": 1,
+            "spend": 415.82
+          },
+          {
+            "orders": 4,
+            "spend": 2445.91
+          },
+          {
+            "orders": 1,
+            "spend": 134.46
+          },
+          {
+            "orders": 6,
+            "spend": 2054.36
+          },
+          {
+            "orders": 7,
+            "spend": 747.44
+          },
+          {
+            "orders": 17,
+            "spend": 2004.98
+          },
+          {
+            "orders": 1,
+            "spend": 89.94
+          },
+          {
+            "orders": 4,
+            "spend": 1462.72
+          },
+          {
+            "orders": 1,
+            "spend": 161.0
+          },
+          {
+            "orders": 1,
+            "spend": 112.32
+          },
+          {
+            "orders": 3,
+            "spend": 176.63
+          },
+          {
+            "orders": 9,
+            "spend": 4871.93
+          },
+          {
+            "orders": 6,
+            "spend": 2995.72
+          },
+          {
+            "orders": 1,
+            "spend": 310.26
+          },
+          {
+            "orders": 1,
+            "spend": 311.65
+          },
+          {
+            "orders": 7,
+            "spend": 5014.84
+          },
+          {
+            "orders": 4,
+            "spend": 1614.91
+          },
+          {
+            "orders": 4,
+            "spend": 668.56
+          },
+          {
+            "orders": 1,
+            "spend": 161.2
+          },
+          {
+            "orders": 16,
+            "spend": 9261.52
+          },
+          {
+            "orders": 1,
+            "spend": 257.68
+          },
+          {
+            "orders": 2,
+            "spend": 617.05
+          },
+          {
+            "orders": 1,
+            "spend": 156.75
+          },
+          {
+            "orders": 4,
+            "spend": 1712.89
+          },
+          {
+            "orders": 4,
+            "spend": 1039.58
+          },
+          {
+            "orders": 1,
+            "spend": 113.64
+          },
+          {
+            "orders": 3,
+            "spend": 925.85
+          },
+          {
+            "orders": 6,
+            "spend": 2068.15
+          },
+          {
+            "orders": 5,
+            "spend": 2578.09
+          },
+          {
+            "orders": 5,
+            "spend": 859.27
+          },
+          {
+            "orders": 2,
+            "spend": 1530.36
+          },
+          {
+            "orders": 7,
+            "spend": 2832.84
+          },
+          {
+            "orders": 9,
+            "spend": 1653.42
+          },
+          {
+            "orders": 9,
+            "spend": 1601.14
+          },
+          {
+            "orders": 1,
+            "spend": 213.96
+          },
+          {
+            "orders": 93,
+            "spend": 12156.65
+          },
+          {
+            "orders": 3,
+            "spend": 1269.99
+          },
+          {
+            "orders": 5,
+            "spend": 1236.28
+          },
+          {
+            "orders": 17,
+            "spend": 3292.14
+          },
+          {
+            "orders": 3,
+            "spend": 1126.37
+          },
+          {
+            "orders": 3,
+            "spend": 917.07
+          },
+          {
+            "orders": 2,
+            "spend": 638.05
+          },
+          {
+            "orders": 4,
+            "spend": 1484.06
+          },
+          {
+            "orders": 1,
+            "spend": 300.52
+          },
+          {
+            "orders": 1,
+            "spend": 200.1
+          },
+          {
+            "orders": 7,
+            "spend": 1319.91
+          },
+          {
+            "orders": 17,
+            "spend": 8022.49
+          },
+          {
+            "orders": 3,
+            "spend": 173.74
+          },
+          {
+            "orders": 3,
+            "spend": 321.43
+          },
+          {
+            "orders": 4,
+            "spend": 697.55
+          },
+          {
+            "orders": 7,
+            "spend": 2759.83
+          },
+          {
+            "orders": 4,
+            "spend": 1353.74
+          },
+          {
+            "orders": 2,
+            "spend": 725.7
+          },
+          {
+            "orders": 1,
+            "spend": 364.8
+          },
+          {
+            "orders": 2,
+            "spend": 468.77
+          },
+          {
+            "orders": 4,
+            "spend": 1268.98
+          },
+          {
+            "orders": 1,
+            "spend": 749.1
+          },
+          {
+            "orders": 3,
+            "spend": 2372.86
+          },
+          {
+            "orders": 1,
+            "spend": 206.21
+          },
+          {
+            "orders": 2,
+            "spend": 599.0
+          },
+          {
+            "orders": 7,
+            "spend": 790.86
+          },
+          {
+            "orders": 1,
+            "spend": 377.01
+          },
+          {
+            "orders": 2,
+            "spend": 518.28
+          },
+          {
+            "orders": 1,
+            "spend": 537.0
+          },
+          {
+            "orders": 4,
+            "spend": 987.86
+          },
+          {
+            "orders": 4,
+            "spend": 3158.13
+          },
+          {
+            "orders": 2,
+            "spend": 982.07
+          },
+          {
+            "orders": 3,
+            "spend": 1043.41
+          },
+          {
+            "orders": 4,
+            "spend": 996.1
+          },
+          {
+            "orders": 2,
+            "spend": 2199.31
+          },
+          {
+            "orders": 4,
+            "spend": 1286.7
+          },
+          {
+            "orders": 1,
+            "spend": 329.25
+          },
+          {
+            "orders": 2,
+            "spend": 304.47
+          },
+          {
+            "orders": 4,
+            "spend": 1268.7
+          },
+          {
+            "orders": 1,
+            "spend": 101.8
+          },
+          {
+            "orders": 1,
+            "spend": 585.0
+          },
+          {
+            "orders": 2,
+            "spend": 322.08
+          },
+          {
+            "orders": 12,
+            "spend": 2247.51
+          },
+          {
+            "orders": 3,
+            "spend": 2515.84
+          },
+          {
+            "orders": 11,
+            "spend": 10484.99
+          },
+          {
+            "orders": 1,
+            "spend": 615.14
+          },
+          {
+            "orders": 3,
+            "spend": 641.94
+          },
+          {
+            "orders": 91,
+            "spend": 60767.9
+          },
+          {
+            "orders": 2,
+            "spend": 277.05
+          },
+          {
+            "orders": 1,
+            "spend": 326.0
+          },
+          {
+            "orders": 2,
+            "spend": 602.51
+          },
+          {
+            "orders": 1,
+            "spend": 500.0
+          },
+          {
+            "orders": 1,
+            "spend": 107.45
+          },
+          {
+            "orders": 2,
+            "spend": 1345.53
+          },
+          {
+            "orders": 2,
+            "spend": 397.35
+          },
+          {
+            "orders": 1,
+            "spend": 594.0
+          },
+          {
+            "orders": 1,
+            "spend": 161.64
+          },
+          {
+            "orders": 3,
+            "spend": 234.6
+          },
+          {
+            "orders": 2,
+            "spend": 467.51
+          },
+          {
+            "orders": 2,
+            "spend": 1441.42
+          },
+          {
+            "orders": 3,
+            "spend": 1134.28
+          },
+          {
+            "orders": 1,
+            "spend": 538.46
+          },
+          {
+            "orders": 1,
+            "spend": 213.3
+          },
+          {
+            "orders": 1,
+            "spend": 436.06
+          },
+          {
+            "orders": 16,
+            "spend": 4805.17
+          },
+          {
+            "orders": 12,
+            "spend": 4165.52
+          },
+          {
+            "orders": 9,
+            "spend": 2920.16
+          },
+          {
+            "orders": 2,
+            "spend": 195.15
+          },
+          {
+            "orders": 4,
+            "spend": 813.0
+          },
+          {
+            "orders": 2,
+            "spend": 657.35
+          },
+          {
+            "orders": 1,
+            "spend": 306.45
+          },
+          {
+            "orders": 7,
+            "spend": 2657.13
+          },
+          {
+            "orders": 14,
+            "spend": 6479.4
+          },
+          {
+            "orders": 2,
+            "spend": 409.98
+          },
+          {
+            "orders": 8,
+            "spend": 2736.46
+          },
+          {
+            "orders": 1,
+            "spend": 211.5
+          },
+          {
+            "orders": 4,
+            "spend": 1060.56
+          },
+          {
+            "orders": 1,
+            "spend": 150.3
+          },
+          {
+            "orders": 1,
+            "spend": 149.31
+          },
+          {
+            "orders": 1,
+            "spend": 635.68
+          },
+          {
+            "orders": 13,
+            "spend": 4206.39
+          },
+          {
+            "orders": 4,
+            "spend": 1391.98
+          },
+          {
+            "orders": 6,
+            "spend": 2218.62
+          },
+          {
+            "orders": 4,
+            "spend": 954.09
+          },
+          {
+            "orders": 3,
+            "spend": 1048.49
+          },
+          {
+            "orders": 4,
+            "spend": 1224.06
+          },
+          {
+            "orders": 2,
+            "spend": 389.27
+          },
+          {
+            "orders": 7,
+            "spend": 4405.88
+          },
+          {
+            "orders": 1,
+            "spend": 426.63
+          },
+          {
+            "orders": 1,
+            "spend": 428.89
+          },
+          {
+            "orders": 1,
+            "spend": 104.35
+          },
+          {
+            "orders": 2,
+            "spend": 1054.73
+          },
+          {
+            "orders": 1,
+            "spend": 628.28
+          },
+          {
+            "orders": 6,
+            "spend": 934.62
+          },
+          {
+            "orders": 2,
+            "spend": 548.94
+          },
+          {
+            "orders": 3,
+            "spend": 3166.4
+          },
+          {
+            "orders": 1,
+            "spend": 372.09
+          },
+          {
+            "orders": 5,
+            "spend": 1521.87
+          },
+          {
+            "orders": 5,
+            "spend": 1121.39
+          },
+          {
+            "orders": 1,
+            "spend": 108.38
+          },
+          {
+            "orders": 2,
+            "spend": 867.11
+          },
+          {
+            "orders": 1,
+            "spend": 37.4
+          },
+          {
+            "orders": 4,
+            "spend": 6617.65
+          },
+          {
+            "orders": 4,
+            "spend": 981.86
+          },
+          {
+            "orders": 5,
+            "spend": 2262.62
+          },
+          {
+            "orders": 1,
+            "spend": 46.95
+          },
+          {
+            "orders": 4,
+            "spend": 746.83
+          },
+          {
+            "orders": 1,
+            "spend": 357.95
+          },
+          {
+            "orders": 6,
+            "spend": 632.27
+          },
+          {
+            "orders": 1,
+            "spend": 226.37
+          },
+          {
+            "orders": 1,
+            "spend": 404.4
+          },
+          {
+            "orders": 3,
+            "spend": 251.91
+          },
+          {
+            "orders": 51,
+            "spend": 34684.4
+          },
+          {
+            "orders": 7,
+            "spend": 2494.46
+          },
+          {
+            "orders": 3,
+            "spend": 331.0
+          },
+          {
+            "orders": 1,
+            "spend": 363.65
+          },
+          {
+            "orders": 5,
+            "spend": 614.66
+          },
+          {
+            "orders": 2,
+            "spend": 250.15
+          },
+          {
+            "orders": 1,
+            "spend": 151.85
+          },
+          {
+            "orders": 1,
+            "spend": 129.75
+          },
+          {
+            "orders": 20,
+            "spend": 14034.99
+          },
+          {
+            "orders": 7,
+            "spend": 1790.42
+          },
+          {
+            "orders": 7,
+            "spend": 1304.76
+          },
+          {
+            "orders": 1,
+            "spend": 1764.72
+          },
+          {
+            "orders": 3,
+            "spend": 478.09
+          },
+          {
+            "orders": 2,
+            "spend": 245.94
+          },
+          {
+            "orders": 2,
+            "spend": 425.19
+          },
+          {
+            "orders": 2,
+            "spend": 547.07
+          },
+          {
+            "orders": 4,
+            "spend": 417.06
+          },
+          {
+            "orders": 11,
+            "spend": 3349.57
+          },
+          {
+            "orders": 1,
+            "spend": 497.61
+          },
+          {
+            "orders": 1,
+            "spend": 325.91
+          },
+          {
+            "orders": 4,
+            "spend": 1106.53
+          },
+          {
+            "orders": 1,
+            "spend": 193.44
+          },
+          {
+            "orders": 6,
+            "spend": 7123.62
+          },
+          {
+            "orders": 7,
+            "spend": 1519.08
+          },
+          {
+            "orders": 3,
+            "spend": 471.51
+          },
+          {
+            "orders": 6,
+            "spend": 1281.56
+          },
+          {
+            "orders": 1,
+            "spend": 113.44
+          },
+          {
+            "orders": 19,
+            "spend": 4345.5
+          },
+          {
+            "orders": 3,
+            "spend": 507.05
+          },
+          {
+            "orders": 1,
+            "spend": 357.21
+          },
+          {
+            "orders": 1,
+            "spend": 270.9
+          },
+          {
+            "orders": 4,
+            "spend": 1272.61
+          },
+          {
+            "orders": 2,
+            "spend": 154.83
+          },
+          {
+            "orders": 1,
+            "spend": 112.4
+          },
+          {
+            "orders": 5,
+            "spend": 1044.38
+          },
+          {
+            "orders": 1,
+            "spend": 948.48
+          },
+          {
+            "orders": 9,
+            "spend": 5659.98
+          },
+          {
+            "orders": 1,
+            "spend": 498.48
+          },
+          {
+            "orders": 5,
+            "spend": 1356.33
+          },
+          {
+            "orders": 21,
+            "spend": 4552.14
+          },
+          {
+            "orders": 4,
+            "spend": 834.12
+          },
+          {
+            "orders": 1,
+            "spend": 302.0
+          },
+          {
+            "orders": 8,
+            "spend": 808.62
+          },
+          {
+            "orders": 3,
+            "spend": 837.5
+          },
+          {
+            "orders": 1,
+            "spend": 157.09
+          },
+          {
+            "orders": 1,
+            "spend": 579.0
+          },
+          {
+            "orders": 6,
+            "spend": 3518.03
+          },
+          {
+            "orders": 2,
+            "spend": 293.1
+          },
+          {
+            "orders": 1,
+            "spend": 158.68
+          },
+          {
+            "orders": 7,
+            "spend": 2474.23
+          },
+          {
+            "orders": 1,
+            "spend": 384.08
+          },
+          {
+            "orders": 6,
+            "spend": 1069.12
+          },
+          {
+            "orders": 1,
+            "spend": 318.65
+          },
+          {
+            "orders": 2,
+            "spend": 298.41
+          },
+          {
+            "orders": 2,
+            "spend": 317.62
+          },
+          {
+            "orders": 1,
+            "spend": 187.83
+          },
+          {
+            "orders": 5,
+            "spend": 1135.63
+          },
+          {
+            "orders": 2,
+            "spend": 700.86
+          },
+          {
+            "orders": 1,
+            "spend": 96.8
+          },
+          {
+            "orders": 1,
+            "spend": 494.25
+          },
+          {
+            "orders": 1,
+            "spend": 228.96
+          },
+          {
+            "orders": 5,
+            "spend": 1159.52
+          },
+          {
+            "orders": 2,
+            "spend": 495.77
+          },
+          {
+            "orders": 3,
+            "spend": 400.1
+          },
+          {
+            "orders": 20,
+            "spend": 4100.92
+          },
+          {
+            "orders": 2,
+            "spend": 508.8
+          },
+          {
+            "orders": 1,
+            "spend": 100.8
+          },
+          {
+            "orders": 2,
+            "spend": 763.28
+          },
+          {
+            "orders": 1,
+            "spend": 374.57
+          },
+          {
+            "orders": 1,
+            "spend": 271.05
+          },
+          {
+            "orders": 2,
+            "spend": 288.6
+          },
+          {
+            "orders": 1,
+            "spend": 153.94
+          },
+          {
+            "orders": 1,
+            "spend": 306.84
+          },
+          {
+            "orders": 1,
+            "spend": 157.9
+          },
+          {
+            "orders": 4,
+            "spend": 226.75
+          },
+          {
+            "orders": 1,
+            "spend": 143.46
+          },
+          {
+            "orders": 2,
+            "spend": 388.79
+          },
+          {
+            "orders": 6,
+            "spend": 5102.97
+          },
+          {
+            "orders": 2,
+            "spend": 193.42
+          },
+          {
+            "orders": 2,
+            "spend": 843.48
+          },
+          {
+            "orders": 4,
+            "spend": 2047.0
+          },
+          {
+            "orders": 2,
+            "spend": 3178.17
+          },
+          {
+            "orders": 31,
+            "spend": 20374.28
+          },
+          {
+            "orders": 1,
+            "spend": 239.41
+          },
+          {
+            "orders": 7,
+            "spend": 3191.53
+          },
+          {
+            "orders": 1,
+            "spend": 200.47
+          },
+          {
+            "orders": 1,
+            "spend": 154.95
+          },
+          {
+            "orders": 2,
+            "spend": 385.1
+          },
+          {
+            "orders": 1,
+            "spend": 139.35
+          },
+          {
+            "orders": 4,
+            "spend": 1879.05
+          },
+          {
+            "orders": 1,
+            "spend": 71.4
+          },
+          {
+            "orders": 1,
+            "spend": 80.64
+          },
+          {
+            "orders": 1,
+            "spend": 271.2
+          },
+          {
+            "orders": 10,
+            "spend": 3997.98
+          },
+          {
+            "orders": 3,
+            "spend": 658.57
+          },
+          {
+            "orders": 1,
+            "spend": 323.04
+          },
+          {
+            "orders": 2,
+            "spend": 350.39
+          },
+          {
+            "orders": 39,
+            "spend": 7837.73
+          },
+          {
+            "orders": 3,
+            "spend": 350.64
+          },
+          {
+            "orders": 1,
+            "spend": 338.8
+          },
+          {
+            "orders": 124,
+            "spend": 40991.57
+          },
+          {
+            "orders": 1,
+            "spend": 148.21
+          },
+          {
+            "orders": 6,
+            "spend": 3160.0
+          },
+          {
+            "orders": 1,
+            "spend": 72.9
+          },
+          {
+            "orders": 1,
+            "spend": 366.23
+          },
+          {
+            "orders": 1,
+            "spend": 1304.04
+          },
+          {
+            "orders": 10,
+            "spend": 4106.44
+          },
+          {
+            "orders": 1,
+            "spend": 358.56
+          },
+          {
+            "orders": 12,
+            "spend": 2332.72
+          },
+          {
+            "orders": 1,
+            "spend": 12.75
+          },
+          {
+            "orders": 1,
+            "spend": 123.07
+          },
+          {
+            "orders": 1,
+            "spend": 288.14
+          },
+          {
+            "orders": 1,
+            "spend": 20.8
+          },
+          {
+            "orders": 2,
+            "spend": 382.06
+          },
+          {
+            "orders": 1,
+            "spend": 120.03
+          },
+          {
+            "orders": 1,
+            "spend": 38.45
+          },
+          {
+            "orders": 3,
+            "spend": 730.4
+          },
+          {
+            "orders": 2,
+            "spend": 172.29
+          },
+          {
+            "orders": 10,
+            "spend": 2119.41
+          },
+          {
+            "orders": 14,
+            "spend": 2392.83
+          },
+          {
+            "orders": 11,
+            "spend": 2633.01
+          },
+          {
+            "orders": 2,
+            "spend": 580.05
+          },
+          {
+            "orders": 1,
+            "spend": 430.7
+          },
+          {
+            "orders": 1,
+            "spend": 220.1
+          },
+          {
+            "orders": 1,
+            "spend": 320.72
+          },
+          {
+            "orders": 1,
+            "spend": 112.55
+          },
+          {
+            "orders": 6,
+            "spend": 8438.34
+          },
+          {
+            "orders": 1,
+            "spend": 49.8
+          },
+          {
+            "orders": 1,
+            "spend": 160.42
+          },
+          {
+            "orders": 2,
+            "spend": 621.75
+          },
+          {
+            "orders": 4,
+            "spend": 592.97
+          },
+          {
+            "orders": 1,
+            "spend": 103.3
+          },
+          {
+            "orders": 2,
+            "spend": 324.24
+          },
+          {
+            "orders": 6,
+            "spend": 3078.58
+          },
+          {
+            "orders": 2,
+            "spend": 178.05
+          }
+        ],
+        "line": [
+          {
+            "orders": 1.0,
+            "spend": -776.3
+          },
+          {
+            "orders": 124.0,
+            "spend": 113841.52
+          }
+        ],
+        "x": "orders",
+        "y": "spend",
+        "note": "Each dot is one customer; the line is the best straight fit"
+      },
+      "meaning": "Each extra order is linked to about 932 more spending. The line explains 31% of the difference in spend between customers, so order count is a useful but not complete guide.",
+      "formula": "spend = intercept + slope x orders. R-squared is the share of the variation in spend that the line accounts for (0% to 100%)."
+    },
+    {
+      "id": "hypothesis_testing",
+      "title": "Hypothesis Testing",
+      "calculation": {
+        "tests": [
+          {
+            "id": "weekend",
+            "title": "Weekend vs weekday buy rate",
+            "h0": "Weekend and weekday visitors buy at the same rate.",
+            "h1": "Weekend and weekday visitors buy at different rates.",
+            "statistic_name": "z",
+            "statistic": 3.253,
+            "p_value": 0.001142,
+            "alpha": 0.05,
+            "verdict": "Real Difference",
+            "detail": {
+              "weekend_rate": 17.4,
+              "weekday_rate": 14.89,
+              "weekend_sessions": 2868,
+              "weekday_sessions": 9462
+            },
+            "summary": "Weekend visitors buy 17.4% of the time against 14.9% on weekdays."
+          },
+          {
+            "id": "returning",
+            "title": "Returning vs new visitor buy rate",
+            "h0": "Returning and new visitors buy at the same rate.",
+            "h1": "Returning and new visitors buy at different rates.",
+            "statistic_name": "z",
+            "statistic": -11.5308,
+            "p_value": 0.0,
+            "alpha": 0.05,
+            "verdict": "Real Difference",
+            "detail": {
+              "returning_rate": 13.93,
+              "new_rate": 24.62,
+              "returning_sessions": 10551,
+              "new_sessions": 1779
+            },
+            "summary": "Returning visitors buy 13.9% of the time against 24.6% for new visitors."
+          },
+          {
+            "id": "country_spend",
+            "title": "Average order value, UK vs other countries",
+            "h0": "UK and non-UK orders are worth the same on average.",
+            "h1": "UK and non-UK orders are worth different amounts on average.",
+            "statistic_name": "t",
+            "statistic": -6.3858,
+            "p_value": 0.0,
+            "alpha": 0.05,
+            "verdict": "Real Difference",
+            "detail": {
+              "uk_average": 482.94,
+              "other_average": 1235.17,
+              "uk_orders": 4071,
+              "other_orders": 433
+            },
+            "summary": "A UK order averages 483 against 1,235 elsewhere."
+          }
+        ],
+        "alpha": 0.05,
+        "real_differences": 3
+      },
+      "chart": {
+        "type": "tests",
+        "data": [
+          {
+            "label": "Weekend vs weekday buy rate",
+            "statistic": 3.253,
+            "p_value": 0.001142,
+            "verdict": "Real Difference"
+          },
+          {
+            "label": "Returning vs new visitor buy rate",
+            "statistic": -11.5308,
+            "p_value": 0.0,
+            "verdict": "Real Difference"
+          },
+          {
+            "label": "Average order value, UK vs other countries",
+            "statistic": -6.3858,
+            "p_value": 0.0,
+            "verdict": "Real Difference"
+          }
+        ]
+      },
+      "meaning": "3 of the 3 comparisons show a difference that is unlikely to be chance, so those groups genuinely behave differently.",
+      "formula": "Each test starts with a 'no difference' claim (H0). If the p-value is below 0.05 we reject H0 and call the difference real."
+    },
+    {
+      "id": "central_limit_theorem",
+      "title": "Central Limit Theorem",
+      "calculation": {
+        "population_mean": 555.26,
+        "population_std": 1357.2,
+        "sample_sizes": [
+          5,
+          30,
+          100
+        ],
+        "draws": 1000,
+        "largest_n_mean": 556.95,
+        "largest_n_std": 133.18
+      },
+      "chart": {
+        "type": "clt",
+        "data": {
+          "raw": {
+            "bins": [
+              1.45,
+              230.39,
+              459.33,
+              688.28,
+              917.22,
+              1146.16,
+              1375.1,
+              1604.04,
+              1832.99,
+              2061.93,
+              2290.87,
+              2519.81,
+              2748.75,
+              2977.7,
+              3206.64,
+              3435.58,
+              3664.52,
+              3893.46,
+              4122.41,
+              4351.35,
+              4580.29,
+              4809.23,
+              5038.17,
+              5267.12,
+              5496.06
+            ],
+            "edges": [
+              1.45,
+              230.39,
+              459.33,
+              688.28,
+              917.22,
+              1146.16,
+              1375.1,
+              1604.04,
+              1832.99,
+              2061.93,
+              2290.87,
+              2519.81,
+              2748.75,
+              2977.7,
+              3206.64,
+              3435.58,
+              3664.52,
+              3893.46,
+              4122.41,
+              4351.35,
+              4580.29,
+              4809.23,
+              5038.17,
+              5267.12,
+              5496.06,
+              5725.0
+            ],
+            "counts": [
+              1816,
+              1439,
+              534,
+              246,
+              128,
+              72,
+              51,
+              30,
+              35,
+              20,
+              17,
+              9,
+              7,
+              8,
+              5,
+              2,
+              5,
+              6,
+              7,
+              5,
+              0,
+              5,
+              1,
+              6,
+              4
+            ]
+          },
+          "raw_mean": 555.26,
+          "raw_std": 1357.2,
+          "draws": 1000,
+          "sizes": [
+            {
+              "n": 5,
+              "histogram": {
+                "bins": [
+                  57.08,
+                  217.39,
+                  377.7,
+                  538.02,
+                  698.33,
+                  858.64,
+                  1018.95,
+                  1179.27,
+                  1339.58,
+                  1499.89,
+                  1660.2,
+                  1820.51,
+                  1980.83,
+                  2141.14,
+                  2301.45,
+                  2461.76,
+                  2622.07,
+                  2782.39,
+                  2942.7,
+                  3103.01,
+                  3263.32,
+                  3423.64,
+                  3583.95,
+                  3744.26,
+                  3904.57
+                ],
+                "edges": [
+                  57.08,
+                  217.39,
+                  377.7,
+                  538.02,
+                  698.33,
+                  858.64,
+                  1018.95,
+                  1179.27,
+                  1339.58,
+                  1499.89,
+                  1660.2,
+                  1820.51,
+                  1980.83,
+                  2141.14,
+                  2301.45,
+                  2461.76,
+                  2622.07,
+                  2782.39,
+                  2942.7,
+                  3103.01,
+                  3263.32,
+                  3423.64,
+                  3583.95,
+                  3744.26,
+                  3904.57,
+                  4064.88
+                ],
+                "counts": [
+                  114,
+                  395,
+                  217,
+                  96,
+                  56,
+                  30,
+                  23,
+                  18,
+                  8,
+                  6,
+                  5,
+                  5,
+                  4,
+                  7,
+                  0,
+                  2,
+                  3,
+                  1,
+                  0,
+                  1,
+                  0,
+                  3,
+                  2,
+                  1,
+                  1
+                ]
+              },
+              "mean": 519.57,
+              "std": 478.9,
+              "expected_std": 606.96
+            },
+            {
+              "n": 30,
+              "histogram": {
+                "bins": [
+                  220.19,
+                  289.21,
+                  358.24,
+                  427.27,
+                  496.29,
+                  565.32,
+                  634.35,
+                  703.37,
+                  772.4,
+                  841.43,
+                  910.46,
+                  979.48,
+                  1048.51,
+                  1117.54,
+                  1186.56,
+                  1255.59,
+                  1324.62,
+                  1393.64,
+                  1462.67,
+                  1531.7,
+                  1600.72,
+                  1669.75,
+                  1738.78,
+                  1807.8,
+                  1876.83
+                ],
+                "edges": [
+                  220.19,
+                  289.21,
+                  358.24,
+                  427.27,
+                  496.29,
+                  565.32,
+                  634.35,
+                  703.37,
+                  772.4,
+                  841.43,
+                  910.46,
+                  979.48,
+                  1048.51,
+                  1117.54,
+                  1186.56,
+                  1255.59,
+                  1324.62,
+                  1393.64,
+                  1462.67,
+                  1531.7,
+                  1600.72,
+                  1669.75,
+                  1738.78,
+                  1807.8,
+                  1876.83,
+                  1945.86
+                ],
+                "counts": [
+                  27,
+                  149,
+                  203,
+                  160,
+                  97,
+                  86,
+                  65,
+                  52,
+                  31,
+                  22,
+                  26,
+                  23,
+                  21,
+                  11,
+                  3,
+                  7,
+                  6,
+                  2,
+                  3,
+                  1,
+                  1,
+                  1,
+                  0,
+                  2,
+                  1
+                ]
+              },
+              "mean": 560.07,
+              "std": 254.54,
+              "expected_std": 247.79
+            },
+            {
+              "n": 100,
+              "histogram": {
+                "bins": [
+                  313.69,
+                  345.9,
+                  378.11,
+                  410.33,
+                  442.54,
+                  474.75,
+                  506.97,
+                  539.18,
+                  571.39,
+                  603.61,
+                  635.82,
+                  668.03,
+                  700.25,
+                  732.46,
+                  764.67,
+                  796.89,
+                  829.1,
+                  861.31,
+                  893.53,
+                  925.74,
+                  957.95,
+                  990.16,
+                  1022.38,
+                  1054.59,
+                  1086.8
+                ],
+                "edges": [
+                  313.69,
+                  345.9,
+                  378.11,
+                  410.33,
+                  442.54,
+                  474.75,
+                  506.97,
+                  539.18,
+                  571.39,
+                  603.61,
+                  635.82,
+                  668.03,
+                  700.25,
+                  732.46,
+                  764.67,
+                  796.89,
+                  829.1,
+                  861.31,
+                  893.53,
+                  925.74,
+                  957.95,
+                  990.16,
+                  1022.38,
+                  1054.59,
+                  1086.8,
+                  1119.02
+                ],
+                "counts": [
+                  9,
+                  31,
+                  62,
+                  92,
+                  100,
+                  122,
+                  116,
+                  90,
+                  85,
+                  56,
+                  53,
+                  40,
+                  32,
+                  25,
+                  21,
+                  24,
+                  14,
+                  8,
+                  6,
+                  7,
+                  1,
+                  2,
+                  2,
+                  1,
+                  1
+                ]
+              },
+              "mean": 556.95,
+              "std": 133.18,
+              "expected_std": 135.72
+            }
+          ]
+        }
+      },
+      "meaning": "Single order values are heavily skewed, but the average of a group of orders follows a bell curve. The bigger the group, the tighter and more bell-shaped that curve becomes, which is why averages are so reliable to work with.",
+      "formula": "The mean of n values has standard deviation sigma / sqrt(n), and its shape approaches a normal curve as n grows, whatever the original data looks like."
+    }
+  ],
+  "topic_ids": [
+    "median",
+    "mode",
+    "variance",
+    "std_dev",
+    "quartiles",
+    "stem_leaf",
+    "probability_distribution",
+    "binomial",
+    "poisson",
+    "uniform",
+    "bayes",
+    "linear_regression",
+    "hypothesis_testing",
+    "central_limit_theorem"
+  ]
+}
