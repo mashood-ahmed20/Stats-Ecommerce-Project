@@ -61,7 +61,7 @@ if errorlevel 1 (
 
 echo.
 echo ============================================================
-echo   Done. The executable is in dist_exe\ShopSense.exe
+echo   Done. The executable is in dist_exe\EcommerceCustomerBehavior.exe
 echo   Note: it is large (often 200-400 MB) and the first launch
 echo   can take 15-30 seconds while it unpacks.
 echo   If the one-file build gives trouble, rebuild with

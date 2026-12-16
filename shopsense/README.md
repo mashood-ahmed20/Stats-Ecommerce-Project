@@ -1,4 +1,4 @@
-# ShopSense Analytics
+# E-Commerce Customer Behavior
 
 A small e-commerce analytics dashboard. It turns two public UCI datasets into
 plain-language answers for a shop owner: who the customers are, how likely a
@@ -83,7 +83,7 @@ Citations are shown in the footer of the app and at the bottom of this file.
 
 ## Project layout
 
-    shopsense/
+    ecommerce-customer-behavior/
       run.bat / run.sh        one-click launcher
       dev.bat                 development mode (hot reload, two windows)
       build_exe.bat           build a single Windows executable
@@ -159,7 +159,7 @@ The result goes to `frontend/dist`, which is what `run.bat` serves.
 
     build_exe.bat
 
-This uses PyInstaller to produce `dist_exe\ShopSense.exe`, which needs no
+This uses PyInstaller to produce `dist_exe\EcommerceCustomerBehavior.exe`, which needs no
 Python on the machine that runs it. Run `run.bat` at least once first so the
 models and results exist. The executable is large (often 200-400 MB) and the
 first launch takes 15-30 seconds while it unpacks.
@@ -175,7 +175,7 @@ Install Python 3.10 or newer from https://python.org and tick
 **The browser does not open**
 The server prints its address. Copy it into your browser by hand.
 
-**"We could not reach the ShopSense server"**
+**"We could not reach the server"**
 The page is open but the backend is not running. Start `run.bat` again.
 
 **The first run fails while downloading the data**
