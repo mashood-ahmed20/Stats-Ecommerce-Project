@@ -31,45 +31,35 @@ Both platforms are pointed at the app subfolder:
   deployment (e.g. `dpl_4aFvNMvCPh6WKMQooqkbjxJA9i28e`, READY) that took over the
   `ecommerce-customer-behavior-web.vercel.app` alias. Every push to `main` rebuilds and promotes
   the SPA automatically.
-- **GitHub Actions -> Railway** — workflow committed: `.github/workflows/railway-deploy.yml`
-  runs on pushes to `main` touching `ecommerce-customer-behavior/**` (plus manual
-  `workflow_dispatch`). It installs the Railway CLI, deploys with
-  `railway up --service f579bf11-63f1-4bb0-9316-79d01f7ca2de --ci` from the **repository root**
-  (so the service's Root Directory resolves inside the uploaded archive — mechanics validated
-  by deployment `98dfad7b`, SUCCESS, `meta.rootDirectory = ecommerce-customer-behavior`) and
-  smoke-tests `https://ecommerce-customer-behavior-production.up.railway.app/api/health`.
-  **It stays green and skips the deploy (with an Actions notice) until a credential exists.**
-  To enable, one browser step is needed — create a deploy token in the Railway dashboard and
-  save it as a GitHub repository secret:
-  - Railway dashboard -> project `ecommerce-customer-behavior` -> Settings -> Tokens -> create a
-    **project token** for the `production` environment (any name, e.g. `github-actions-deploy`),
-    or an **account/workspace token** from Account Settings -> Tokens. (If Railway asks to
-    verify the account first via e-mail link, do that once.)
-  - GitHub -> repo Settings -> Secrets and variables -> Actions -> New repository secret:
-    `RAILWAY_TOKEN` (project token) or `RAILWAY_API_TOKEN` (account/workspace token — the
-    workflow then also passes `--project` / `--environment production`).
-- **Railway native GitHub autodeploy** — still blocked by Railway **account state**, confirmed
-  over the public GraphQL API (`railway api`) for the logged-in user `mashood03007@gmail.com`:
-  - `me.githubUsername = null`, `me.githubProviderId = null` — **no GitHub account is linked to
-    the Railway user**, so every repo-scoped call fails its access check:
-    `serviceConnect(repo, branch)` -> `User does not have access to the repo`;
-    `deploymentTriggerCreate` -> `Cannot create deployment trigger ... because no one in the
-    project has access to it`; `githubRepoBranches` -> `GitHub Repo not found`;
-    `githubRepoUpdate` -> `Invalid source`. The API has no mutation to link GitHub or install an
-    app (`providerAuth*` is remove-only), so this needs browser consent:
-    1. Railway dashboard -> Account Settings -> connect/link GitHub (`mashood-ahmed20`).
-    2. Install the Railway GitHub App on the repo: https://github.com/apps/railway-app/installations/new
-       -> account `mashood-ahmed20` -> **Only select repositories** -> `Stats-Ecommerce-Project`
-       -> Install (repo is public, default branch `main`).
-    3. Service tile `ecommerce-customer-behavior` -> **Settings -> Source -> Connect Repo** ->
-       repo `mashood-ahmed20/Stats-Ecommerce-Project`, branch `main`, Root Directory
-       `ecommerce-customer-behavior` (service settings page — not project settings, and
-       `+ Add -> GitHub Repository` on the canvas would create a second service). CLI equivalent
-       once access exists: `railway service source connect --repo mashood-ahmed20/Stats-Ecommerce-Project --branch main --service ecommerce-customer-behavior`.
-  - `me.isVerified = false` — the Railway account is unverified, and token creation is refused:
-    `apiTokenCreate` / `projectTokenCreate` -> `Not Authorized` (tried both account-level and
-    workspace-scoped `9335ba37-5215-4195-a167-92baa243b727`), so no token can be minted from the
-    CLI — it has to come from the dashboard (or after verification).
+- **Railway native GitHub autodeploy** — **live**. On 2026-12-29 the Railway account was verified
+  (`me.isVerified = true`) and linked to GitHub (`githubUsername = mashood-ahmed20`,
+  `githubProviderId = github-259045352`), which unblocked the native repo-link path (previously
+  `serviceConnect` -> `User does not have access to the repo`, `deploymentTriggerCreate` ->
+  `... no one in the project has access to it`). Then
+  `serviceConnect(id: f579bf11-63f1-4bb0-9316-79d01f7ca2de, input: {repo: "mashood-ahmed20/Stats-Ecommerce-Project", branch: "main"})`
+  succeeded and **auto-created** the branch deployment trigger
+  `4db11d23-9ca9-4c30-9621-5085784855d2` (`provider: github`, `branch: main`,
+  `checkSuites: false`) on service `ecommerce-customer-behavior`
+  (`serviceInstance.rootDirectory = ecommerce-customer-behavior`, kept). Every push to `main`
+  deploys the backend from `ecommerce-customer-behavior/`. The dashboard equivalents are
+  Account Settings -> connect GitHub, service tile -> Settings -> Source -> Connect Repo; the
+  CLI equivalent is
+  `railway service source connect --repo mashood-ahmed20/Stats-Ecommerce-Project --branch main --service ecommerce-customer-behavior`.
+  API token minting is still refused over the API (`apiTokenCreate` and `projectTokenCreate` ->
+  `Not Authorized`, verified after account verification), so tokens can only be created in the
+  Railway dashboard.
+- **GitHub Actions -> Railway** — optional fallback, kept in the repo as
+  `.github/workflows/railway-deploy.yml`: on pushes to `main` touching
+  `ecommerce-customer-behavior/**` (plus manual `workflow_dispatch`) it installs the Railway CLI,
+  deploys with `railway up --service f579bf11-63f1-4bb0-9316-79d01f7ca2de --ci` from the
+  repository root (mechanics validated by deployment `98dfad7b`, SUCCESS,
+  `meta.rootDirectory = ecommerce-customer-behavior`) and smoke-tests
+  `https://ecommerce-customer-behavior-production.up.railway.app/api/health`. It stays green and
+  skips (with an Actions notice) until the repository secret `RAILWAY_TOKEN` exists — create a
+  **project token** in the Railway dashboard (project `ecommerce-customer-behavior` ->
+  Settings -> Tokens, `production` environment), or supply an account token as
+  `RAILWAY_API_TOKEN`. (Note `railway up` does not record a commit SHA, so the native trigger is
+  the primary path.)
 
 ## Manual redeploy (fallback)
 
