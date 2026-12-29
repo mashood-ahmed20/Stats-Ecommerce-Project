@@ -51,21 +51,12 @@ Both platforms are pointed at the app subfolder:
   Verified end-to-end on push `bbfdaa3`: the push webhook produced deployment
   `86018d4a-8184-4e3f-a4f3-71a0691f92f7` (`reason: deploy`, `commitHash: bbfdaa32…`,
   `rootDirectory: ecommerce-customer-behavior`, **SUCCESS**, ~30 s after the push); the same push
-  built Vercel production deployment `dpl_6vsbH5ToShKnXAFhc6xxhYVxxedp` (READY) and the Actions
-  run completed `success` with the deploy step skipped. `/api/health` stayed
-  `{"status":"ok","ready":true}` both directly and through the Vercel proxy.
-- **GitHub Actions -> Railway** — optional fallback, kept in the repo as
-  `.github/workflows/railway-deploy.yml`: on pushes to `main` touching
-  `ecommerce-customer-behavior/**` (plus manual `workflow_dispatch`) it installs the Railway CLI,
-  deploys with `railway up --service f579bf11-63f1-4bb0-9316-79d01f7ca2de --ci` from the
-  repository root (mechanics validated by deployment `98dfad7b`, SUCCESS,
-  `meta.rootDirectory = ecommerce-customer-behavior`) and smoke-tests
-  `https://ecommerce-customer-behavior-production.up.railway.app/api/health`. It stays green and
-  skips (with an Actions notice) until the repository secret `RAILWAY_TOKEN` exists — create a
-  **project token** in the Railway dashboard (project `ecommerce-customer-behavior` ->
-  Settings -> Tokens, `production` environment), or supply an account token as
-  `RAILWAY_API_TOKEN`. (Note `railway up` does not record a commit SHA, so the native trigger is
-  the primary path.)
+  built Vercel production deployment `dpl_6vsbH5ToShKnXAFhc6xxhYVxxedp` (READY). `/api/health`
+  stayed `{"status":"ok","ready":true}` both directly and through the Vercel proxy.
+- **No CI deploy workflow** — the former GitHub Actions fallback
+  (`.github/workflows/railway-deploy.yml`, a green no-op while no `RAILWAY_TOKEN` secret exists)
+  was removed on 2026-12-29. Vercel Git integration and Railway native GitHub autodeploy are the
+  only pipelines.
 
 ## Manual redeploy (fallback)
 
@@ -78,3 +69,6 @@ railway up -y
 # frontend (from ecommerce-customer-behavior/frontend)
 vercel --prod --yes
 ```
+
+Note: `railway up` uploads the local tree and does not record a commit SHA, so git-triggered
+deployments stay the primary path; use the manual commands only in an emergency.
