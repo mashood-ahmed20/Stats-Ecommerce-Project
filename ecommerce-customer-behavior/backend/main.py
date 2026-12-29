@@ -54,8 +54,12 @@ class Store:
         self.results: dict[str, Any] = {}
         self.models: dict[str, Any] = {}
         self.errors: list[str] = []
+        self._loaded = False
 
     def load(self) -> None:
+        # Idempotent: safe if called more than once (restarts, lazy runtimes)
+        if self._loaded:
+            return
         sources = {
             "dashboard": DASHBOARD_JSON,
             "customer_groups": CUSTOMER_GROUPS_JSON,
@@ -88,6 +92,7 @@ class Store:
                 print(f"    {message}")
         else:
             print("    all models and results loaded")
+        self._loaded = True
 
     def require(self, key: str) -> Any:
         """Return a loaded result or raise a friendly 503."""
