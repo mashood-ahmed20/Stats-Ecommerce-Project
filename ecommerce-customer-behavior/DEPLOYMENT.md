@@ -33,17 +33,24 @@ Both platforms are pointed at the app subfolder:
   promotes the SPA automatically.
 - **Railway** — service config is ready: `source.repo` = `mashood-ahmed20/Stats-Ecommerce-Project`
   and `rootDirectory` = `ecommerce-customer-behavior`. One browser step is still required
-  because the Railway GitHub App is not installed on the repo yet (Railway API:
-  `Cannot create deployment trigger ... because no one in the project has access to it`;
-  CLI: `User does not have access to the repo`):
+  because the Railway GitHub App (`Railway App`, https://github.com/apps/railway-app) is not
+  installed on the repo yet (Railway API: `Cannot create deployment trigger ... because no one
+  in the project has access to it`; CLI: `User does not have access to the repo`). Autodeploy
+  also requires a project member whose Railway account is linked to GitHub with contributor
+  access to the repo.
 
-  1. Railway dashboard -> project `ecommerce-customer-behavior` -> service ->
-     **Settings -> Source -> Connect Repo**, authorize the Railway GitHub App for
-     `mashood-ahmed20/Stats-Ecommerce-Project` (GitHub may also ask to approve the app
-     installation for the repo/account).
-  2. That flow (or the CLI below) creates the `main` branch deployment trigger; until a
-     trigger exists, pushes do not deploy:
-     `railway service source connect --repo mashood-ahmed20/Stats-Ecommerce-Project --branch main --service ecommerce-customer-behavior`
+  1. Install the GitHub App: https://github.com/apps/railway-app/installations/new ->
+     account `mashood-ahmed20` -> **Only select repositories** -> `Stats-Ecommerce-Project`
+     -> Install. The repo is public and its default branch is `main`, but Railway still needs
+     the App installation to receive push webhooks.
+  2. Railway dashboard -> project `ecommerce-customer-behavior` -> click the **service** tile
+     `ecommerce-customer-behavior` -> **Settings -> Source -> Connect Repo** -> select
+     `mashood-ahmed20/Stats-Ecommerce-Project`, branch `main`, keep Root Directory
+     `ecommerce-customer-behavior`. (This is the service settings page, not project settings;
+     `+ Add -> GitHub Repository` on the canvas would create a second service.)
+  3. That flow creates the `main` branch deployment trigger (CLI equivalent once access exists:
+     `railway service source connect --repo mashood-ahmed20/Stats-Ecommerce-Project --branch main --service ecommerce-customer-behavior`);
+     until a trigger exists, pushes do not deploy.
 
   Once the trigger exists, every push to `main` rebuilds the FastAPI service from
   `ecommerce-customer-behavior/`.
