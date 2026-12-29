@@ -25,17 +25,28 @@ Both platforms are pointed at the app subfolder:
 
 ## Auto-deploy on push to `main`
 
-- **Vercel** — Git connected (`repository: mashood-ahmed20/Stats-Ecommerce-Project`,
-  `productionBranch: main`, `rootDirectory: ecommerce-customer-behavior/frontend`).
-  Every push to `main` builds and promotes to production automatically.
-- **Railway** — service Root Directory is set to `ecommerce-customer-behavior`.
-  GitHub source still needs the one-time browser step (Railway CLI returns
-  `User does not have access to the repo` until the GitHub App is installed):
+- **Vercel** — fully live. Git connected (`repository: mashood-ahmed20/Stats-Ecommerce-Project`,
+  `productionBranch: main`, `rootDirectory: ecommerce-customer-behavior/frontend`), and a
+  push test was verified: commit `5c2c2b9` produced a git-triggered production deployment
+  (`dpl_FYmqGFM2SJPwV7yCvAf8Cr3fzsnY`, READY) that took over the
+  `ecommerce-customer-behavior-web.vercel.app` alias. Every push to `main` now rebuilds and
+  promotes the SPA automatically.
+- **Railway** — service config is ready: `source.repo` = `mashood-ahmed20/Stats-Ecommerce-Project`
+  and `rootDirectory` = `ecommerce-customer-behavior`. One browser step is still required
+  because the Railway GitHub App is not installed on the repo yet (Railway API:
+  `Cannot create deployment trigger ... because no one in the project has access to it`;
+  CLI: `User does not have access to the repo`):
+
   1. Railway dashboard -> project `ecommerce-customer-behavior` -> service ->
      **Settings -> Source -> Connect Repo**, authorize the Railway GitHub App for
-     `mashood-ahmed20/Stats-Ecommerce-Project`.
-  2. Then, from this folder:
+     `mashood-ahmed20/Stats-Ecommerce-Project` (GitHub may also ask to approve the app
+     installation for the repo/account).
+  2. That flow (or the CLI below) creates the `main` branch deployment trigger; until a
+     trigger exists, pushes do not deploy:
      `railway service source connect --repo mashood-ahmed20/Stats-Ecommerce-Project --branch main --service ecommerce-customer-behavior`
+
+  Once the trigger exists, every push to `main` rebuilds the FastAPI service from
+  `ecommerce-customer-behavior/`.
 
 ## Manual redeploy (fallback)
 
