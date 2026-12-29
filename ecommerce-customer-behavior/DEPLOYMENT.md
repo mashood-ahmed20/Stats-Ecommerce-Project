@@ -48,6 +48,12 @@ Both platforms are pointed at the app subfolder:
   API token minting is still refused over the API (`apiTokenCreate` and `projectTokenCreate` ->
   `Not Authorized`, verified after account verification), so tokens can only be created in the
   Railway dashboard.
+  Verified end-to-end on push `bbfdaa3`: the push webhook produced deployment
+  `86018d4a-8184-4e3f-a4f3-71a0691f92f7` (`reason: deploy`, `commitHash: bbfdaa32…`,
+  `rootDirectory: ecommerce-customer-behavior`, **SUCCESS**, ~30 s after the push); the same push
+  built Vercel production deployment `dpl_6vsbH5ToShKnXAFhc6xxhYVxxedp` (READY) and the Actions
+  run completed `success` with the deploy step skipped. `/api/health` stayed
+  `{"status":"ok","ready":true}` both directly and through the Vercel proxy.
 - **GitHub Actions -> Railway** — optional fallback, kept in the repo as
   `.github/workflows/railway-deploy.yml`: on pushes to `main` touching
   `ecommerce-customer-behavior/**` (plus manual `workflow_dispatch`) it installs the Railway CLI,
