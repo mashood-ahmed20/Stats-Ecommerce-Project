@@ -1,0 +1,85 @@
+name: Deploy backend to Railway
+
+# Push-to-deploy for the FastAPI backend (service `ecommerce-customer-behavior`).
+#
+# Needs ONE repository secret:
+#   RAILWAY_TOKEN      Railway *project token* for project `ecommerce-customer-behavior`,
+#                      environment `production` (railway.com -> project -> Settings -> Tokens)
+#   - or -
+#   RAILWAY_API_TOKEN  Railway *account/workspace token* (the workflow then also passes
+#                      --project and --environment)
+# Until one of those secrets exists the job stays green and skips the deploy with a notice.
+#
+# `railway up` runs from the repository root so the service's Root Directory
+# (`ecommerce-customer-behavior`) resolves inside the uploaded archive. Mechanics verified
+# with deployment 98dfad7b (SUCCESS, meta.rootDirectory = ecommerce-customer-behavior).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ecommerce-customer-behavior/**'
+      - '.github/workflows/railway-deploy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: railway-deploy
+  cancel-in-progress: false
+
+env:
+  RAILWAY_PROJECT_ID: 421775c7-ce70-42b6-b3fd-e244a8044a2d
+  RAILWAY_SERVICE_ID: f579bf11-63f1-4bb0-9316-79d01f7ca2de
+  API_HEALTH_URL: https://ecommerce-customer-behavior-production.up.railway.app/api/health
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check for Railway token secret
+        id: creds
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          RAILWAY_API_TOKEN: ${{ secrets.RAILWAY_API_TOKEN }}
+        run: |
+          if [ -n "${RAILWAY_TOKEN}" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+            echo "mode=project" >> "$GITHUB_OUTPUT"
+          elif [ -n "${RAILWAY_API_TOKEN}" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+            echo "mode=account" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Railway deploy skipped::Repository secret RAILWAY_TOKEN (project token) or RAILWAY_API_TOKEN (account token) is not set - create one in the Railway dashboard and add it under Settings -> Secrets and variables -> Actions to enable push-to-deploy."
+          fi
+
+      - name: Set up Node.js
+        if: steps.creds.outputs.present == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Railway CLI
+        if: steps.creds.outputs.present == 'true'
+        run: npm install --global @railway/cli
+
+      - name: Deploy backend (railway up)
+        if: steps.creds.outputs.present == 'true'
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          RAILWAY_API_TOKEN: ${{ secrets.RAILWAY_API_TOKEN }}
+          MODE: ${{ steps.creds.outputs.mode }}
+        run: |
+          if [ "$MODE" = "account" ]; then
+            railway up --project "$RAILWAY_PROJECT_ID" --service "$RAILWAY_SERVICE_ID" --environment production --ci --message "GitHub Actions ${GITHUB_SHA::7}"
+          else
+            railway up --service "$RAILWAY_SERVICE_ID" --ci --message "GitHub Actions ${GITHUB_SHA::7}"
+          fi
+
+      - name: Smoke-test API health
+        if: steps.creds.outputs.present == 'true'
+        run: curl --fail --silent --show-error --retry 6 --retry-delay 10 --retry-all-errors --max-time 30 "$API_HEALTH_URL"
