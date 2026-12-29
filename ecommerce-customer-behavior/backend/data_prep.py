@@ -9,6 +9,9 @@ Online Retail  -> backend/data/clean/retail_sample.csv
     * sample ~1,000 customers (seed 42) and keep every one of their lines
     * add line_total for non-cancelled lines
 
+clean_retail_full() runs the same rules over the whole file (no sampling) so
+train.py can score every customer for the Customer Groups lookup.
+
 Online Shoppers -> backend/data/clean/sessions.csv
     * keep all rows, convert Revenue and Weekend to 0/1
 """
@@ -56,13 +59,14 @@ def _read_retail_raw() -> pd.DataFrame:
     return pd.read_csv(RAW_RETAIL_CSV, encoding_errors="ignore")
 
 
-def prepare_retail() -> pd.DataFrame:
-    """Clean the Online Retail data and save a customer sample."""
-    print("\n[retail] reading the raw Online Retail data")
+def _clean_retail(frame: pd.DataFrame) -> pd.DataFrame:
+    """Apply the Online Retail cleaning rules to a raw frame.
 
-    frame = _read_retail_raw()
-    print(f"    raw rows: {len(frame):,}")
-    print(f"    raw columns: {list(frame.columns)}")
+    Steps 1-3 of BRD section 4 plus the `line_total` column. Used for both the
+    1,000-customer sample written by `prepare_retail` and the full-file pass
+    that `train.py` runs for the customer lookup.
+    """
+    frame = frame.copy()
 
     # The UCI file may arrive as an .xlsx-style export; make sure names match
     frame.columns = [str(col).strip() for col in frame.columns]
@@ -89,18 +93,42 @@ def prepare_retail() -> pd.DataFrame:
     frame = frame[frame["UnitPrice"] > 0].copy()
     print(f"    removed {before - len(frame):,} rows with UnitPrice <= 0")
 
+    # 5. line_total for non-cancelled lines only
+    frame["line_total"] = 0.0
+    ok = frame["is_cancel"] == 0
+    frame.loc[ok, "line_total"] = frame.loc[ok, "Quantity"] * frame.loc[ok, "UnitPrice"]
+    return frame
+
+
+def clean_retail_full() -> pd.DataFrame:
+    """Clean the complete Online Retail file without sampling customers.
+
+    `train.py` uses this to score every customer in the dataset so the
+    Customer Groups lookup accepts any ID from the file, not only the sampled
+    ones. Nothing is written to disk.
+    """
+    print("\n[retail] reading the raw Online Retail data (full file)")
+    frame = _read_retail_raw()
+    print(f"    raw rows: {len(frame):,}")
+    return _clean_retail(frame)
+
+
+def prepare_retail() -> pd.DataFrame:
+    """Clean the Online Retail data and save a customer sample."""
+    print("\n[retail] reading the raw Online Retail data")
+
+    frame = _read_retail_raw()
+    print(f"    raw rows: {len(frame):,}")
+    print(f"    raw columns: {list(frame.columns)}")
+
+    frame = _clean_retail(frame)
+
     # 4. Sample customers (fixed seed) and keep all of their lines
     customers = frame["CustomerID"].unique()
     print(f"    customers available: {len(customers):,}")
     sample_size = min(SAMPLE_CUSTOMERS, len(customers))
     rng = pd.Series(customers).sample(n=sample_size, random_state=RANDOM_SEED)
     frame = frame[frame["CustomerID"].isin(set(rng))].copy()
-    print(f"    sampled {sample_size:,} customers -> {len(frame):,} rows")
-
-    # 5. line_total for non-cancelled lines only
-    frame["line_total"] = 0.0
-    ok = frame["is_cancel"] == 0
-    frame.loc[ok, "line_total"] = frame.loc[ok, "Quantity"] * frame.loc[ok, "UnitPrice"]
 
     # Handy calendar columns used by several modules
     frame["month"] = frame["InvoiceDate"].dt.month

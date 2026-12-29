@@ -238,7 +238,19 @@ def customer_groups() -> dict:
     payload = dict(store.require("customer_groups"))
     # The per-customer lookup is large and only needed by the search box
     payload.pop("customers", None)
+    payload.pop("no_completed_orders", None)
     return payload
+
+
+def _customer_key(raw: str) -> str:
+    """Turn what the user typed into the key used by the lookup.
+
+    " 17967 " -> "17967", "17967.0" -> "17967", "017967" -> "17967".
+    """
+    text = raw.strip()
+    if text.endswith(".0"):
+        text = text[:-2]
+    return text.lstrip("0") or text
 
 
 @app.get("/api/customer-groups/{customer_id}")
@@ -246,11 +258,38 @@ def one_customer(customer_id: str) -> dict:
     """One customer's group and scores."""
     payload = store.require("customer_groups")
     customers = payload.get("customers", {})
-    cleaned = customer_id.strip().lstrip("0")
-    record = customers.get(customer_id.strip()) or customers.get(cleaned)
-    if record is None:
-        raise HTTPException(status_code=404, detail="No customer with that ID.")
-    return {"customer_id": customer_id.strip(), **record}
+    typed = customer_id.strip()
+    key = _customer_key(typed)
+    record = customers.get(key) or customers.get(typed)
+    if record is not None:
+        return {"customer_id": key, **record}
+
+    if key in payload.get("no_completed_orders", []):
+        raise HTTPException(
+            status_code=404,
+            detail=(
+                f"Customer {key} has no completed orders (only cancellations), "
+                "so there is no group to show."
+            ),
+        )
+
+    lookup_customers = payload.get("lookup_customers")
+    lookup_min = payload.get("lookup_min")
+    lookup_max = payload.get("lookup_max")
+    if lookup_customers and lookup_min and lookup_max:
+        scope = payload.get("lookup_scope", "sample")
+        where = (
+            f"all {lookup_customers:,} customers in the online-retail file"
+            if scope == "full"
+            else f"the {lookup_customers:,} customers in the dashboard's sample"
+        )
+        detail = (
+            f"No customer with that ID. The lookup covers {where} "
+            f"(IDs {lookup_min} to {lookup_max})."
+        )
+    else:
+        detail = "No customer with that ID."
+    raise HTTPException(status_code=404, detail=detail)
 
 
 # --------------------------------------------------------------------------

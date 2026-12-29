@@ -74,8 +74,11 @@ Two of the pages are interactive calculators rather than fixed charts:
 | Online Retail (UCI 352) | customers, lost carts, return risk, product pairs | 106,304 order lines |
 | Online Shoppers Purchasing Intention (UCI 468) | buy chance | 12,330 website visits |
 
-The Online Retail data is a sample of 1,000 customers taken from the full
-541,909-row file, which keeps the project small enough to carry around.
+The charts use a sample of 1,000 customers taken from the full 541,909-row
+file, which keeps the project small enough to carry around. The **Find a
+customer** box on the Customer Groups page is the exception: it is pre-computed
+for all 4,338 customers with completed orders in the full file (scored against
+the sample's quartile cut-offs), so any customer number in the dataset works.
 
 Citations are shown in the footer of the app and at the bottom of this file.
 
@@ -204,7 +207,11 @@ trained with. That is why `requirements.txt` pins every version. Delete
   Online Shoppers data has no cart events, so the funnel is inferred from how
   far a session got. The page says so on screen too.
 * **The customer sample is not the whole shop.** 1,000 customers were sampled
-  from the full file, so the totals on screen are the sample's totals.
+  from the full file, so the totals and charts on screen are the sample's
+  totals. The Customer Groups search box covers every customer in the file
+  (4,338 with completed orders), but the extra customers are scored against
+  the sample's quartile cut-offs so their groups stay comparable. A further 33
+  customers in the file only ever cancelled, so they have no group to show.
 
 ---
 

@@ -52,6 +52,8 @@ from config import (  # noqa: E402
     json_default,
 )
 
+from data_prep import clean_retail_full  # noqa: E402
+
 # --------------------------------------------------------------------------
 # Small helpers
 # --------------------------------------------------------------------------
@@ -113,6 +115,40 @@ def _quartile_score(series: pd.Series, reverse: bool = False) -> pd.Series:
     return 5 - codes if reverse else codes
 
 
+def _quartile_edges(series: pd.Series) -> list[float]:
+    """The 25%, 50% and 75% cut-offs of the sampled customers' metric."""
+    return [float(series.quantile(q)) for q in (0.25, 0.5, 0.75)]
+
+
+def _score_with_edges(
+    series: pd.Series, edges: list[float], reverse: bool = False
+) -> pd.Series:
+    """Score 1-4 against quartile cut-offs taken from another series.
+
+    A value below the first cut-off scores 1 and a value above the last one
+    scores 4, so customers outside the sample are judged on the same scale.
+    `reverse=True` flips the scale (fewer days since the last order is better).
+    """
+    codes = pd.Series(1, index=series.index, dtype="int64")
+    for edge in edges:
+        codes += (series > edge).astype("int64")
+    return 5 - codes if reverse else codes
+
+
+def _apply_group_rules(rfm: pd.DataFrame) -> pd.DataFrame:
+    """Label each customer's group. Priority order, first match wins (BRD 5.1)."""
+    conditions = [
+        (rfm["r_score"] >= 3) & (rfm["f_score"] >= 4) & (rfm["m_score"] >= 4),
+        (rfm["f_score"] >= 3) & (rfm["r_score"] >= 3),
+        rfm["m_score"] == 4,
+        (rfm["f_score"] == 1) & (rfm["r_score"] >= 3),
+        (rfm["r_score"] <= 2) & (rfm["f_score"] >= 3),
+    ]
+    rfm = rfm.copy()
+    rfm["group"] = np.select(conditions, GROUP_ORDER[:5], default="Lost")
+    return rfm
+
+
 def build_customer_groups(retail: pd.DataFrame) -> pd.DataFrame:
     """Return one row per customer with R, F, M scores and a group label."""
     sales = retail[retail["is_cancel"] == 0].copy()
@@ -131,17 +167,65 @@ def build_customer_groups(retail: pd.DataFrame) -> pd.DataFrame:
     rfm["r_score"] = _quartile_score(rfm["recency"], reverse=True)
     rfm["f_score"] = _quartile_score(rfm["frequency"])
     rfm["m_score"] = _quartile_score(rfm["monetary"])
+    return _apply_group_rules(rfm)
 
-    # Priority order, first match wins (BRD section 5.1)
-    conditions = [
-        (rfm["r_score"] >= 3) & (rfm["f_score"] >= 4) & (rfm["m_score"] >= 4),
-        (rfm["f_score"] >= 3) & (rfm["r_score"] >= 3),
-        rfm["m_score"] == 4,
-        (rfm["f_score"] == 1) & (rfm["r_score"] >= 3),
-        (rfm["r_score"] <= 2) & (rfm["f_score"] >= 3),
-    ]
-    rfm["group"] = np.select(conditions, GROUP_ORDER[:5], default="Lost")
-    return rfm
+
+def _full_customer_lookup(
+    sample_rfm: pd.DataFrame,
+    sample_customers: dict,
+    reference_date: pd.Timestamp,
+) -> tuple[dict, list[str], str, int | None]:
+    """Score every customer in the raw Online Retail file.
+
+    Returns (extra_records, ids_without_completed_orders, scope, population).
+    The raw workbook is not shipped in git, so when it is missing the lookup
+    stays sample-only and scope is "sample".
+    """
+    try:
+        full = clean_retail_full()
+    except FileNotFoundError:
+        print("    [warn] raw Online Retail file missing: lookup stays sample-only")
+        return {}, [], "sample", None
+
+    all_ids = set(full["CustomerID"])
+    sales = full[full["is_cancel"] == 0]
+    full_rfm = (
+        sales.groupby("CustomerID")
+        .agg(
+            last_order=("InvoiceDate", "max"),
+            frequency=("InvoiceNo", "nunique"),
+            monetary=("line_total", "sum"),
+        )
+        .reset_index()
+    )
+    full_rfm["recency"] = (reference_date - full_rfm["last_order"]).dt.days
+    full_rfm["r_score"] = _score_with_edges(
+        full_rfm["recency"], _quartile_edges(sample_rfm["recency"]), reverse=True
+    )
+    full_rfm["f_score"] = _score_with_edges(
+        full_rfm["frequency"], _quartile_edges(sample_rfm["frequency"])
+    )
+    full_rfm["m_score"] = _score_with_edges(
+        full_rfm["monetary"], _quartile_edges(sample_rfm["monetary"])
+    )
+    full_rfm = _apply_group_rules(full_rfm)
+
+    extra = {
+        row.CustomerID: {
+            "group": row.group,
+            "recency": int(row.recency),
+            "frequency": int(row.frequency),
+            "monetary": round(float(row.monetary), 2),
+            "r_score": int(row.r_score),
+            "f_score": int(row.f_score),
+            "m_score": int(row.m_score),
+        }
+        for row in full_rfm.itertuples()
+        if row.CustomerID not in sample_customers
+    }
+    no_completed = sorted(all_ids - set(full_rfm["CustomerID"]), key=int)
+    print(f"    full file: {len(all_ids):,} customers, {len(extra):,} extra for the lookup")
+    return extra, no_completed, "full", len(all_ids)
 
 
 def train_customer_groups(retail: pd.DataFrame) -> dict:
@@ -200,6 +284,17 @@ def train_customer_groups(retail: pd.DataFrame) -> dict:
         for row in rfm.itertuples()
     }
 
+    # The charts stay on the 1,000-customer sample, but the search box should
+    # accept every customer in the raw file. The extra customers are scored
+    # with the sample's quartile cut-offs, and the sample wins on overlap.
+    sales = retail[retail["is_cancel"] == 0]
+    reference_date = sales["InvoiceDate"].max() + pd.Timedelta(days=1)
+    extra, no_completed, lookup_scope, population = _full_customer_lookup(
+        rfm, customers, reference_date
+    )
+    lookup = {**extra, **customers}
+    lookup_ids = sorted(lookup, key=int)
+
     payload = {
         "headline": headline,
         "total_customers": total_customers,
@@ -207,11 +302,21 @@ def train_customer_groups(retail: pd.DataFrame) -> dict:
         "groups": groups,
         "group_order": [g["group"] for g in groups],
         "scatter": scatter,
-        "customers": customers,
+        "lookup_customers": len(lookup),
+        "lookup_scope": lookup_scope,
+        "population_customers": population,
+        "lookup_min": lookup_ids[0],
+        "lookup_max": lookup_ids[-1],
+        "no_completed_orders": no_completed,
+        "customers": lookup,
         "notes": "Customers are grouped by how recently, how often and how much they buy.",
     }
     save_json(CUSTOMER_GROUPS_JSON, payload)
     print(f"    {total_customers:,} customers in {len(groups)} groups")
+    print(
+        f"    lookup: {len(lookup):,} customers ({lookup_scope}), "
+        f"{len(no_completed):,} with no completed orders"
+    )
     return payload
 
 
